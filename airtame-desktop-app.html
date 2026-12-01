@@ -1,134 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Airtame Desktop App - Andrew Denty</title>
-    <meta name="author" content="Andrew Denty">
-    <meta name="description"
-        content="The Airtame desktop app lets people control screen sharing from their computer. I led the design of the Airtame desktop app from 2019.">
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://www.andrewdenty.com/airtame-desktop-app.html">
-    <meta property="og:title" content="Airtame Desktop App - Andrew Denty">
-    <meta property="og:description" content="The Airtame desktop app lets people control screen sharing from their computer. I led the design of the Airtame desktop app from 2019.">
-    <meta property="og:image" content="https://www.andrewdenty.com/assets/img/airtame-desktop-app-thumb.webp">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:creator" content="@andrewdenty">
-
-    <link rel="canonical" href="https://www.andrewdenty.com/airtame-desktop-app.html">
-    <!-- Styling -->
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
-    <!-- Scripts -->    <script src="/assets/js/shared.js"></script>
-    <script defer src="assets/js/bootstrap.bundle.min.js"></script>
-
+  <meta charset="utf-8">
+  <title>Redirecting…</title>
+  <!-- This page moved. Kept as a redirect so old links keep working. -->
+  <meta http-equiv="refresh" content="0; url=/airtame.html#desktop-app">
+  <link rel="canonical" href="https://www.andrewdenty.com/airtame.html">
+  <script>location.replace('/airtame.html#desktop-app');</script>
 </head>
-
 <body>
-    <!--Header-->
-    <div id="Header"></div>
-    <script>renderHeader();</script>
-
-    <main>
-    <div class="page-intro" style="color:#222;padding-bottom:0px;">
-        <div class="container">
-            <div class="spacer"></div>
-            <h1>Making the Airtame app easier to use</h1>
-            <p class="caption tight">2018 - 2020  &nbsp; • &nbsp; <a href="https://airtame.com" target="_blank">airtame.com</a></p>
-            <p>Airtame is a device that lets people present wirelessly to a screen or projector. The Airtame desktop app
-                lets people control screen sharing from their computer.
-            </p>
-            <p> I led the design of the Airtame desktop app from 2019-2020.</p>
-            <div class="spacer"></div>
-        </div>
-    </div>
-    <div class="container">
-        <img loading="lazy" src="assets/img/airtame-desktop-app.webp" alt="Airtame desktop app on macOS" class="img-fluid">
-        <div class="spacer"></div>
-        <img loading="lazy" src="assets/img/airtame-windows-hover.webp" alt="Airtame desktop app on windows" class="img-fluid">
-
-
-
-        <div class="spacer"></div>
-        <h3>The problem</h3>
-        <p>Over the years the Airtame app has become increasingly sophisticated. The app lets you do everything from
-            sharing your screen (or just a single window), to customising device settings or even setting up new
-            Airtames.</p>
-        <p>While this functionality means Airtame works for more people in more situations and has a larger addressable
-            market, we were noticing a trade-off in terms of simplicity and usability.</p>
-        <p>Usability research consistently showed that the app had become tricky to use for non-technical users. We
-            wanted to fix this as Airtame needs to work for everyone.</p>
-        <p><img loading="lazy" src="assets/img/airtame-app-evolution.webp" alt="The evolution of the Airtame desktop app" class="img-fluid"></p>
-        <p class="caption tight">The evolution of the Airtame desktop app</p>
-        <div class="spacer"></div>
-        <h3>A goal of improving usability</h3>
-        <p>We decided to focus on improving the usability of the Airtame app, specifically for new users performing the task of sharing their computer screen with other people in a room.</p>
-        <p>We conducted a series of usability sessions with people who were unfamiliar with Airtame. We recruited participants through Facebook groups and university notice boards. When grouping observations we identified three main strands of problems users experienced:</p>
-        <ol>
-            <li><strong>Discovering the app</strong> - many first time users could not even find the Airtame app</li>
-            <li><strong>Connecting when no devices are found</strong> - on some locked-down networks, the app cannot display a list of Airtames to connect to. When this happened, participants consistently failed to share their screen</li>
-            <li><strong>Controlling screen sharing</strong> - participants did not discover how to hide the Airtame controls when presenting, instead repeatedly moving the controls around the screen. People who discovered how to hide the controls typically forgot to stop sharing their screen when they were done presenting</li>
-        </ol>
-        <p>We asked how might we prevent users from experiencing these problems. After weeks of whiteboarding, sketching, and concept work in Sketch, I started presenting concepts to colleagues and research participants.</p>
-        <div class="spacer"></div>
-        <h3>Discovering the app</h3>
-        <p>The Airtame app was a menu-bar app meaning it is not visible on the dock (macOS), or taskbar (Windows).</p>
-        <p>To aid in new users in finding the Airtame app, I experimented with changing the app posture to that of a regular desktop app. I hypothesised that by making it behave more like a normal app, users would be able to easily spot it in the dock or taskbar when they needed to use it.</p>
-        <p><img loading="lazy" src="assets/img/airtame-dock-icon.webp" alt="Airtame icon on the macOS dock" class="img-fluid"></p>
-        <p class="caption tight">The transition to a regular desktop app had a significant impact on discoverability</p>
-        <p>We tested and iterated using a basic working prototype. It may seem simple to transition from a menu-bar to a regular windowed app, but the devil is in the detail. Every interaction needed to feel natural to our users. I discovered that accessing the Airtame app from the menu or taskbar was still useful, so I tweaked the design to allow Airtame to run in the background.</p>
-        <div class="spacer"></div>
-        <img loading="lazy" src="assets/img/airtame-app-window.webp" alt="Airtame as a regular windowed app" class="img-fluid">
-        <div class="spacer"></div>
-        <h3>Connecting when no devices are found</h3>
-        <p>The Airtame app shows a list of all the Airtames on the local network. This list makes it quick and easy for people to share their screen.</p>
-        <p>Sadly, not all Airtame users get to see this list.  Some networks block communication between devices, and some organisations disable this discovery feature. In this case, the user must type in the name or IP address of the Airtame they want to connect to in a search bar.
-        </p>
-        <p>Given there was no technical way of displaying a list of devices (at least for now), this was arguably the toughest problem to solve. One observation in the initial usability tests was that people did not see the instructions in the app and even missed the search bar. I identified areas where things were confusing or unclear and eliminated them one-by-one.
-        </p>
-        <p>As a result, I made many tiny improvements. For example, improving the in-app guidance, making the search bar clearer, providing feedback as users type and only displaying Airtames that are online. Even though none of these improvements was substantial on their own, they showed a clear improvement in usability testing.
-        </p>
-        <div class="spacer"></div>
-        <img loading="lazy" src="assets/img/concepts-trialled-for-connecting.webp" alt="Concepts trialed to help users connect to an Airtame" class="img-fluid">
-        <p class="caption">Some of the concepts trialed for helping users connect when no list of Airtames is available.</p>
-        <div class="spacer"></div>
-        <h3>Controlling screen sharing</h3>
-        <p>To help users have a better experience when presenting I redesigned the Airtame notification. We had consistently observed that users did not hide the screen sharing controls, even when presenting in full screen. I tested several concepts including making the button to hide the controls more prominent but had little success in usability testing. </p>
-        <p><img loading="lazy" src="assets/img/streaming-notification.webp" alt="The airtame app presenter controls" class="img-fluid"></p>
-        <p class="caption tight">I redesigned the controls to be 60% smaller, while accommodating larger, clearer controls.</p>
-        <p>The solution was to automatically hide the controls when users are presenting, or not moving the cursor, and then reappear when they start interacting with your computer. This approach had the benefit of reminding people that they were still sharing their screen when they were done presenting.</p>
-        <div class="spacer"></div>
-        <img loading="lazy" src="assets/img/mac-window-selection-concept.jpg" alt="A concept for selecting a window with Airtame" class="img-fluid">
-        <p class="caption">Exploring ways to help a user select a single window to share to</p>
-        <div class="spacer"></div>
-        <h3>Conclusions</h3>
-        <p>In usability sessions, we found that these changes helped new users start sharing their screen faster and with less confusion. It was hard to test whether people still forget to end their screen sharing session in a lab setting, but we're hoping to learn more from our users' real-world experiences.</p>
-        <p>We rolled out these changes as version 4.0 of the Airtame app, starting by releasing to 20% of our userbase before gradually rolling it out to everyone.</p>
-        <div class="spacer"></div>
-        <p><strong>Further reading </strong>- I wrote a <a href="https://airtame.com/blog/intuitive-presenting-with-airtames-new-desktop-app/" target="_blank">blog post</a> on the Airtame website about the changes in this release.</p>
-
-    </div>
-    <div class="spacer"></div>
-    </div>
-    </main>
-    <!--More Work-->
-    <div class="container" id="MoreWork"></div>
-    <script>renderMoreWork('AirtameApp');</script>
-
-    <!--Footer-->
-    <div class="container" id="Footer"></div>
-    <script>renderFooter();</script>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-NEJHC6WCBP');
-    </script>
+  <p><a href="/airtame.html#desktop-app">Redirecting to Airtame…</a></p>
 </body>
-
 </html>

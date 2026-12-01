@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Airtame - Andrew Denty</title>
+    <meta name="author" content="Andrew Denty">
+    <meta name="description" content="Airtame lets people present wirelessly to any screen. I led the redesign of the Airtame home screen and made the Airtame desktop app easier to use.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.andrewdenty.com/airtame.html">
+    <meta property="og:title" content="Airtame - Andrew Denty">
+    <meta property="og:description" content="Airtame lets people present wirelessly to any screen. I led the redesign of the Airtame home screen and made the Airtame desktop app easier to use.">
+    <meta property="og:image" content="https://www.andrewdenty.com/assets/img/airtame-homescreen-thumb.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@andrewdenty">
+    <link rel="canonical" href="https://www.andrewdenty.com/airtame.html">
+
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/site.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <div class="theme-control">
+            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+            </button>
+            <span class="theme-toggle-label" aria-hidden="true">Dark</span>
+        </div>
+    </header>
+
+    <main class="article-page">
+        <article class="article">
+            <header class="article-hero">
+                <h1>Airtame</h1>
+                <p class="article-subtitle">2018–2020</p>
+            </header>
+
+            <div class="article-copy">
+                <p><a href="https://airtame.com" target="_blank" rel="noopener">Airtame</a> is a device that lets people present wirelessly to a screen or projector from any computer or device.</p>
+                <p>Below are highlights from my time at Airtame.</p>
+            </div>
+
+            <!-- Home screen -->
+            <div class="article-copy">
+                <h2 id="home-screen">Redesigning the Airtame home screen</h2>
+                <p>The Airtame home screen is the first thing people see when they walk into a room with an Airtame connected screen. I led its redesign, working on the feature from its conception through to helping launch it in mid-2019.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-homescreen-art-room.webp" width="2634" height="1780" alt="The Airtame home screen in an art room">
+            </figure>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-homescreen-thumb.webp" width="2400" height="1350" alt="The Airtame home screen in a meeting room" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="article-copy">
+                <h3>Identifying the opportunity</h3>
+                <p>The previous Airtame home screen was a sparse screen with instructions on how to connect, and a background image that could be set by an IT administrator. It was typically found in meeting rooms and classrooms, displayed all day while screens were not in use.</p>
+                <p>There was a feeling that this was a wasted opportunity. The home screen did nothing to help the people in a room other than providing connection instructions.</p>
+                <p>This was supported by customer feedback asking for the home screen to be more customisable, with specific requests for elements such as a clock. We also learned that the on-screen guidance was inadequate, as many customers provided printed guides alongside the screen.</p>
+                <h3>Scoping the project</h3>
+                <p>Working closely with a product manager, I trawled through customer feedback and past research to map out the various types of people using Airtame in different situations. I used this to identify four goals for the new home screen:</p>
+                <ul>
+                    <li>Be aware of its context (for example, a meeting room) and be useful in that context.</li>
+                    <li>Clearly signpost how to share your screen.</li>
+                    <li>Be flexible and adapt to our customers’ needs, for example by supporting custom imagery and logos.</li>
+                    <li>Make a great first impression. The home screen is often people’s first encounter with Airtame, so it should be recognisably Airtame without being heavily branded.</li>
+                </ul>
+            </div>
+
+            <figure class="article-media article-media--narrow">
+                <img src="/assets/img/homescreen-meeting-organiser-needs.jpg" width="1280" height="960" alt="Sketches mapping the thoughts and needs of a meeting organiser" loading="lazy" decoding="async">
+                <figcaption class="article-caption">An exploration of the thoughts and needs of a meeting organiser when running a meeting</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <h3>Validating the concept</h3>
+                <p>Given the vast variety of people who needed to be able to use Airtame, I ran research sessions by inviting the public into our office directly from the street, offering free drinks and refreshments. (Our office was in central Copenhagen by the harbour, and it was a very hot summer!)</p>
+                <p>While testing usability was important, it was also important to ensure the design met the needs of our customer organisations. I validated the designs with the help of our sales team, who shared early previews with customers in exchange for feedback.</p>
+            </div>
+
+            <figure class="article-media">
+                <div class="media-grid media-grid--3">
+                    <img src="/assets/img/airtame-homescreen-concept-1.webp" class="is-screen" width="1920" height="1080" alt="Home screen concept with a background image and a calendar" loading="lazy" decoding="async">
+                    <img src="/assets/img/airtame-homescreen-concept-2.webp" class="is-screen" width="1920" height="1080" alt="Home screen concept with a small calendar widget and an image pane" loading="lazy" decoding="async">
+                    <img src="/assets/img/airtame-homescreen-concept-3.webp" class="is-screen" width="1920" height="1080" alt="Home screen concept with a large calendar widget" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="article-caption">I tested and iterated through many different designs</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <h3>Build, release and validation</h3>
+                <p>I pushed for a gradual rollout of the new home screen. Many of Airtame’s customers work in highly customised, locked-down environments and prefer to adopt features incrementally.</p>
+                <p>We initially released to a select group of close customers in exchange for feedback, then released the home screen as an optional feature, before finally making it the default Airtame experience. This approach allowed us to incorporate feedback on an ongoing basis throughout development.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-homescreen-dropbox.webp" width="2634" height="1780" alt="The Airtame home screen customised for Dropbox" loading="lazy" decoding="async">
+                <figcaption class="article-caption">The home screen is highly customisable and easily adapts to customer brands</figcaption>
+            </figure>
+
+            <!-- Desktop app -->
+            <div class="article-copy">
+                <h2 id="desktop-app">Making the Airtame app easier to use</h2>
+                <p>The Airtame desktop app lets people control screen sharing from their computer. I led the design of the app from 2019 to 2020.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-desktop-app.webp" width="2400" height="1560" alt="The Airtame desktop app on macOS" loading="lazy" decoding="async">
+            </figure>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-windows-hover.webp" width="2400" height="1561" alt="The Airtame desktop app on Windows" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="article-copy">
+                <h3>The problem</h3>
+                <p>Over the years, the Airtame app had become increasingly sophisticated. It lets you do everything from sharing your screen (or just a single window) to customising device settings or even setting up new Airtames.</p>
+                <p>While this functionality means Airtame works for more people in more situations and has a larger addressable market, we were noticing a trade-off in simplicity and usability.</p>
+                <p>Usability research consistently showed that the app had become tricky to use for non-technical people. We wanted to fix this, as Airtame needs to work for everyone.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-app-evolution.webp" width="4138" height="1871" alt="The evolution of the Airtame desktop app" loading="lazy" decoding="async">
+                <figcaption class="article-caption">The evolution of the Airtame desktop app</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <h3>A goal of improving usability</h3>
+                <p>We decided to focus on improving the usability of the Airtame app, specifically for new users sharing their computer screen with other people in a room.</p>
+                <p>We ran a series of usability sessions with people who were unfamiliar with Airtame, recruited through Facebook groups and university notice boards. When grouping observations, we identified three main problems:</p>
+                <ol>
+                    <li><strong>Discovering the app.</strong> Many first-time users could not even find the Airtame app.</li>
+                    <li><strong>Connecting when no devices are found.</strong> On some locked-down networks, the app cannot display a list of Airtames to connect to. When this happened, participants consistently failed to share their screen.</li>
+                    <li><strong>Controlling screen sharing.</strong> Participants did not discover how to hide the Airtame controls when presenting, and instead repeatedly moved the controls around the screen. People who did discover how to hide the controls typically forgot to stop sharing their screen when they were done presenting.</li>
+                </ol>
+                <p>We asked how we might prevent people from running into these problems. After weeks of whiteboarding, sketching and concept work in Sketch, I started presenting concepts to colleagues and research participants.</p>
+                <h3>Discovering the app</h3>
+                <p>The Airtame app was a menu bar app, meaning it was not visible in the dock (macOS) or taskbar (Windows).</p>
+                <p>To help new users find it, I experimented with changing the app’s posture to that of a regular desktop app. I hypothesised that if it behaved more like a normal app, people would easily spot it in the dock or taskbar when they needed it.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-dock-icon.webp" width="3800" height="580" alt="The Airtame icon in the macOS dock" loading="lazy" decoding="async">
+                <figcaption class="article-caption">The move to a regular desktop app had a significant impact on discoverability</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <p>We tested and iterated using a basic working prototype. It may seem simple to move from a menu bar app to a regular windowed app, but the devil is in the detail: every interaction needed to feel natural. I discovered that accessing Airtame from the menu bar or taskbar was still useful, so I tweaked the design to let Airtame keep running in the background.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/airtame-app-window.webp" width="3800" height="2473" alt="Airtame as a regular windowed app" loading="lazy" decoding="async">
+            </figure>
+
+            <div class="article-copy">
+                <h3>Connecting when no devices are found</h3>
+                <p>The Airtame app shows a list of all the Airtames on the local network, which makes it quick and easy for people to share their screen.</p>
+                <p>Sadly, not everyone gets to see this list. Some networks block communication between devices, and some organisations disable discovery. In this case, people must type the name or IP address of the Airtame they want to connect to into a search bar.</p>
+                <p>With no technical way of displaying a list of devices, this was arguably the toughest problem to solve. In the initial usability tests, people didn’t see the instructions in the app and even missed the search bar. I identified the places where things were confusing or unclear and eliminated them one by one.</p>
+                <p>The result was many small improvements: clearer in-app guidance, a clearer search bar, feedback as people type, and only showing Airtames that are online. None of these was substantial on its own, but together they showed a clear improvement in usability testing.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/concepts-trialled-for-connecting.webp" width="2840" height="1454" alt="Concepts trialled to help people connect to an Airtame" loading="lazy" decoding="async">
+                <figcaption class="article-caption">Some of the concepts trialled to help people connect when no list of Airtames is available</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <h3>Controlling screen sharing</h3>
+                <p>To give people a better experience when presenting, I redesigned the Airtame notification. We had consistently observed that people didn’t hide the screen sharing controls, even when presenting in full screen. I tested several concepts, including making the button to hide the controls more prominent, but had little success in usability testing.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/streaming-notification.webp" width="1444" height="367" alt="The redesigned Airtame presenter controls" loading="lazy" decoding="async">
+                <figcaption class="article-caption">The redesigned controls are 60% smaller, with larger, clearer buttons</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <p>The solution was to automatically hide the controls while people are presenting or not moving the cursor, and bring them back as soon as they interact with their computer. This had the added benefit of reminding people that they were still sharing their screen once they were done presenting.</p>
+            </div>
+
+            <figure class="article-media">
+                <img src="/assets/img/mac-window-selection-concept.jpg" width="1439" height="900" alt="A concept for selecting a single window to share with Airtame" loading="lazy" decoding="async">
+                <figcaption class="article-caption">Exploring ways to help people select a single window to share</figcaption>
+            </figure>
+
+            <div class="article-copy">
+                <h3>Conclusions</h3>
+                <p>In usability sessions, these changes helped new users start sharing their screen faster and with less confusion. It was hard to test in a lab setting whether people still forgot to end their screen sharing session, but we hoped to learn more from real-world use.</p>
+                <p>We rolled out these changes as version 4.0 of the Airtame app, releasing to 20% of our user base first before gradually rolling it out to everyone. I also wrote a <a href="https://airtame.com/blog/intuitive-presenting-with-airtames-new-desktop-app/" target="_blank" rel="noopener">blog post</a> about the release.</p>
+            </div>
+        </article>
+
+        <nav class="article-end" aria-labelledby="more-work">
+            <div class="group">
+                <h2 class="group-title" id="more-work">More work</h2>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span><span class="item-meta">2022–present</span></a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </main>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJHC6WCBP');
+    </script>
+</body>
+
+</html>

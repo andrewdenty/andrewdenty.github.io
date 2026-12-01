@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Andrew Denty — site styles
+   A deliberately small system: one typeface (the platform's own), a handful
+   of greys, and a few sizes. Used by index.html, case studies and 404.html.
+   (Legacy pages still use style.css + Bootstrap.)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --color-text-primary: #1f1f29;
+  --color-text-secondary: #5d5c71;
+  --color-text-muted: #a6a5b5;
+  --color-background: #fdfdfd;
+  --color-background-hover: #f3f3f6;
+  --color-accent: #22bee3;
+  --color-selection: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --color-bezel: #1f1f29;
+  --color-sky-ring: rgba(31, 31, 41, 0.08);
+  --theme-glyph-rotation: 0deg;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-header-1-size: 17px;
+  --text-header-1-line-height: 28px;
+  --text-header-2-size: 15px;
+  --text-header-2-line-height: 25px;
+  --text-body-size: 14px;
+  --text-body-line-height: 24px;
+  --text-label-size: 13px;
+  --text-label-line-height: 20px;
+
+  --page-max: 1200px;
+  --home-width: 360px;
+  --article-width: 640px;
+  --media-width: 1000px;
+}
+
+/* Dark appearance. Follows the system unless the visitor has picked light,
+   and is forced on when they pick dark. The two blocks must match.
+   Contrast mirrors the light theme: text 15.6:1, secondary 6.5:1, meta 2.75:1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-text-primary: #ebebf0;
+    --color-text-secondary: #9897ab;
+    --color-text-muted: #5b5a6b;
+    --color-background: #131316;
+    --color-background-hover: #1e1e23;
+    --color-selection: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    --color-sky-ring: rgba(235, 235, 240, 0.16);
+    --theme-glyph-rotation: 180deg;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-text-primary: #ebebf0;
+  --color-text-secondary: #9897ab;
+  --color-text-muted: #5b5a6b;
+  --color-background: #131316;
+  --color-background-hover: #1e1e23;
+  --color-selection: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --color-sky-ring: rgba(235, 235, 240, 0.16);
+  --theme-glyph-rotation: 180deg;
+}
+
+/* Switching appearance cross-fades the whole page (where supported)... */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ...and otherwise switches instantly, without per-element transitions. */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--page-max);
+  min-height: 32px;
+  margin: 0 auto;
+  padding: 120px 56px 0;
+}
+
+.brand {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  transition: background-color 0.125s ease-out;
+}
+
+.brand:hover {
+  background: var(--color-background-hover);
+}
+
+.brand:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* Appearance toggle: a half-filled circle (the same size as the sky dot by
+   "Copenhagen") that turns over when the theme changes. Hovering reveals what it will
+   do, the same way "Copy" appears next to Email. */
+.theme-control {
+  display: inline-flex;
+  flex-direction: row-reverse; /* label sits to the left of the button */
+  align-items: center;
+  gap: 6px;
+}
+
+html:not(.js) .theme-control {
+  display: none; /* it needs JavaScript; the system setting still applies */
+}
+
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.125s ease-out, color 0.125s ease-out;
+}
+
+/* A comfortable tap target without changing the look. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transform: rotate(var(--theme-glyph-rotation));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle-label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  opacity: 0;
+  transition: opacity 0.125s ease-out;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.theme-toggle:focus-visible + .theme-toggle-label {
+  opacity: 1;
+}
+
+/* Hover only where there's a real pointer, so a tap on a phone doesn't
+   leave the hover state stuck on. */
+@media (hover: hover) {
+  .theme-toggle:hover {
+    background: var(--color-background-hover);
+    color: var(--color-text-primary);
+  }
+
+  .theme-toggle:hover + .theme-toggle-label {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home
+   -------------------------------------------------------------------------- */
+
+.home {
+  max-width: var(--page-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 56px 96px;
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: var(--home-width) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  padding-top: 40px;
+}
+
+/* A short introduction under the page heading (the name in the header),
+   spaced the way a list sits under its group title: 19px from the heading's
+   text to the first line, and the usual 50px on to the next group. */
+.intro {
+  max-width: var(--home-width);
+  margin: 0;
+  padding: 13px 6px 5px; /* + the brand's own 6px padding = 19px */
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  text-wrap: pretty;
+}
+
+/* Its links read as plain text until you point at them. */
+.intro a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 0.125s ease-out, text-decoration-color 0.125s ease-out;
+}
+
+.intro a:focus-visible {
+  color: var(--color-text-primary);
+  text-decoration-color: var(--color-text-secondary);
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .intro a:hover {
+    color: var(--color-text-primary);
+    text-decoration-color: var(--color-text-secondary);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.group-title {
+  margin: 0;
+  padding: 5px 6px 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+}
+
+/* A group title can link to a page of its own ("Work" goes to the work page).
+   Pointing at it highlights it the way an item highlights, without moving
+   the text. */
+.group-link {
+  display: inline-block;
+  margin: -5px -6px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  transition: background-color 0.125s ease-out;
+}
+
+.group-link:hover {
+  background: var(--color-background-hover);
+}
+
+.group-link:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row holds the link plus anything that sits beside it (arrow, "Copy"). */
+.item-row {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.item-row--icon {
+  gap: 2px;
+}
+
+.item-row--text {
+  gap: 6px;
+}
+
+.item {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 5px;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  transition: background-color 0.125s ease-out, color 0.125s ease-out,
+    transform 0.125s ease-in;
+}
+
+.item:hover {
+  background: var(--color-background-hover);
+  transform: scale(1.005);
+  transition: background-color 0.125s ease-out, color 0.125s ease-out,
+    transform 0.125s ease-out;
+}
+
+.item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.item-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.item-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transition: opacity 0.125s ease-out;
+}
+
+.item-trailing {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  opacity: 0;
+  transition: opacity 0.125s ease-out;
+}
+
+.item:hover + .item-icon,
+.item:focus-visible + .item-icon,
+.item:hover + .item-trailing,
+.item:focus-visible + .item-trailing,
+.item-row.is-copied .item-trailing {
+  opacity: 1;
+}
+
+/* Location: "Copenhagen" is a group heading, and the line below it shows the
+   local time beside a dot the colour of the sky there right now. Pointing at
+   the line (or tapping it on a phone) swaps the time for the name of that
+   sky, the way "Copy" appears next to Email. */
+.location {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  height: 30px; /* an item's height, so it sits under its heading like one */
+  margin: 0;
+  padding: 0 6px;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html:not(.js) .location {
+  display: none; /* the time and the sky both need JavaScript */
+}
+
+.location-sky {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-text-primary); /* until site.js knows the sky */
+  box-shadow: inset 0 0 0 1px var(--color-sky-ring); /* keeps a night sky visible on dark */
+}
+
+/* The time and the name share one spot, so swapping them doesn't shift. */
+.location-detail {
+  display: inline-grid;
+}
+
+.location-time,
+.location-sky-name {
+  grid-area: 1 / 1;
+  transition: opacity 0.125s ease-out;
+}
+
+.location-sky-name,
+.location.is-showing-sky .location-time {
+  opacity: 0;
+}
+
+.location.is-showing-sky .location-sky-name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .location:hover .location-time {
+    opacity: 0;
+  }
+
+  .location:hover .location-sky-name {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .location {
+    cursor: pointer;
+  }
+}
+
+/* Hover previews: one thumbnail per project, always in the same place,
+   level with the first heading. It fades in and, like the thumbnails on the
+   old work page, zooms in a touch while you stay on the item. */
+.preview-panel {
+  position: sticky;
+  top: 120px;
+  padding-top: 45px; /* the list's top padding + the heading's */
+}
+
+.preview-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-background-hover);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.preview-panel.is-active .preview-frame {
+  opacity: 1;
+}
+
+.preview-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1);
+  /* An outgoing thumbnail holds until the next one has faded in over it,
+     so switching items never flashes the empty frame. */
+  transition: opacity 0s linear 0.2s, transform 0.45s ease;
+}
+
+.preview-thumb.is-active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.02);
+  transition: opacity 0.2s ease-out, transform 0.45s ease;
+}
+
+/* A logo sits small in the middle of the frame. */
+.preview-thumb--logo {
+  width: 72px;
+  height: 72px;
+  margin: auto;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   Case studies (and other article-style pages)
+   -------------------------------------------------------------------------- */
+
+.article-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--page-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 80px 56px 120px;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0 6px;
+}
+
+.article-hero,
+.article-copy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--article-width);
+  margin: 0 auto;
+}
+
+.article-hero {
+  margin-bottom: 40px;
+}
+
+.article-hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--text-header-1-size);
+  font-weight: 600;
+  line-height: var(--text-header-1-line-height);
+}
+
+.article-subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body-size);
+  font-weight: 400;
+  line-height: var(--text-body-line-height);
+}
+
+.article-copy h2 {
+  margin: 32px 0 10px;
+  color: var(--color-text-primary);
+  font-size: var(--text-header-2-size);
+  font-weight: 600;
+  line-height: var(--text-header-2-line-height);
+  scroll-margin-top: 40px;
+}
+
+.article-copy h3 {
+  margin: 0 0 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-body-size);
+  font-weight: 400;
+  line-height: var(--text-body-line-height);
+}
+
+.article-copy h4 {
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  line-height: var(--text-body-line-height);
+}
+
+.article-copy p,
+.article-copy ul,
+.article-copy ol {
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+  font-size: var(--text-body-size);
+  font-weight: 400;
+  line-height: var(--text-body-line-height);
+}
+
+.article-copy ul,
+.article-copy ol {
+  padding-left: 20px;
+}
+
+.article-copy li {
+  margin-bottom: 4px;
+}
+
+.article-copy li:last-child {
+  margin-bottom: 0;
+}
+
+.article-copy strong {
+  font-weight: 600;
+}
+
+.article-copy a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-text-secondary);
+  text-underline-offset: 3px;
+  transition: color 0.125s ease-out, text-decoration-color 0.125s ease-out;
+}
+
+.article-copy a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
+}
+
+.article-copy a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.article-media {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--media-width);
+  margin: 40px auto;
+}
+
+.article-media--narrow {
+  max-width: var(--article-width);
+}
+
+.article-media img {
+  width: 100%;
+  height: auto;
+}
+
+/* Bare screenshots of a TV screen get a thin bezel so their edges read. */
+.article-media img.is-screen {
+  border: 3px solid var(--color-bezel);
+}
+
+.article-caption {
+  margin: 10px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.media-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Closing links at the end of an article ("More work") */
+.article-end {
+  width: 100%;
+  max-width: var(--article-width);
+  margin: 48px auto 0;
+}
+
+.article-end .group {
+  margin: 0 -6px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .site-header {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .home {
+    padding: 0 40px 96px;
+  }
+
+  .home-layout {
+    gap: 24px;
+  }
+
+  .article-page {
+    padding: 80px 40px 120px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 56px 24px 0;
+  }
+
+  .home {
+    padding: 0 24px 96px;
+  }
+
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-panel {
+    display: none;
+  }
+
+  /* No hover on phones: drop the hidden arrows and let long titles wrap
+     rather than truncate. */
+  .item-icon {
+    display: none;
+  }
+
+  .item {
+    display: block;
+    height: auto;
+    padding: 5px 6px;
+  }
+
+  .item-title {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .item-meta {
+    white-space: nowrap;
+  }
+
+  .item-meta::before {
+    content: " ";
+  }
+
+  .article-page {
+    padding: 64px 24px 96px;
+  }
+
+  .media-grid,
+  .media-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .item:hover {
+    transform: none;
+  }
+
+  .preview-thumb,
+  .preview-thumb.is-active {
+    transform: none;
+  }
+
+  .theme-toggle svg {
+    transition: none;
+  }
+}
