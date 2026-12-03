@@ -6,119 +6,210 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Airtame Home Screen - Andrew Denty</title>
     <meta name="author" content="Andrew Denty">
-    <meta name="description"
-        content="I led the design of the new Airtame home screen, working on this feature from conception through to launch in mid 2019.">
+    <meta name="description" content="The Airtame home screen is the first thing people see in a room with Airtame. How I led its redesign, from the first idea to launch in mid-2019.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.andrewdenty.com/airtame-homescreen.html">
     <meta property="og:title" content="Airtame Home Screen - Andrew Denty">
-    <meta property="og:description" content="I led the design of the new Airtame home screen, working on this feature from conception through to launch in mid 2019.">
+    <meta property="og:description" content="The Airtame home screen is the first thing people see in a room with Airtame. How I led its redesign, from the first idea to launch in mid-2019.">
     <meta property="og:image" content="https://www.andrewdenty.com/assets/img/airtame-homescreen-thumb.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@andrewdenty">
-
     <link rel="canonical" href="https://www.andrewdenty.com/airtame-homescreen.html">
-    <!-- Styling -->
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
-    <!-- Scripts -->    <script src="/assets/js/shared.js"></script>
-    <script defer src="assets/js/bootstrap.bundle.min.js"></script>
 
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/company.css">
+    <link rel="stylesheet" href="/assets/css/lightbox.css">
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/lightbox.js" defer></script>
 </head>
 
 <body>
-    <!--Header-->
-    <div id="Header"></div>
-    <script>renderHeader();</script>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html" aria-current="true">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
 
-    <main>
-    <div class="page-intro" style="color:#222;padding-bottom:0px;">
-        <div class="container">
-            <div class="spacer"></div>
-            <h1>Airtame Home Screen</h1>
-            <p class="caption tight">2018 - 2020  &nbsp; • &nbsp; <a href="https://airtame.com" target="_blank">airtame.com</a></p>
-            <p>Airtame is a device that lets people present wirelessly from any computer or device.
-                The Airtame home screen is the first thing people see when they walk into a room with an Airtame
-                connected screen.</p>
-                <p>
-                I led the redesign of the Airtame home screen. I worked on this feature from its conception
-                through to helping launch it in mid-2019. 
-            </p>
-            <div class="spacer"></div>
-        </div>
-    </div>
-    <div class="container">
-        <img loading="lazy" src="assets/img/airtame-homescreen-art-room.webp" alt="Airtame home screen in action" class="img-fluid">
-        <div class="spacer"></div>
-        <img loading="lazy" src="assets/img/airtame-homescreen-thumb.webp" alt="Airtame home screen in action" class="img-fluid">
-        <div class="spacer"></div>
-        <h3>Identifying the opportunity</h3>
-        <p>The previous Airtame home screen was a sparse screen that contained instructions about how to connect to the
-            screen as well as a background image that can be specified by an IT administrator. It was typically found
-            in meeting rooms and classrooms and displaying all day while screens were not in use.</p>
-        <p>There was a feeling that this was a wasted opportunity. The current home screen did nothing to help the users
-            of a room other than providing connection instructions.</p>
-        <p>This was supported by customer feedback asking for the home screen to be more customisable with specific requests for elements such as a clock. We also learned that the on-screen guidance was inadequate as many customers provided printed guides alongside the screen.
-        </p>
-        <div class="spacer"></div>
-            <h3>Scoping the project</h3>
-            <p>Working closely with a Product Manager, I trawled through customer feedback and past research to map out the various types of users in numerous situations using Airtame. I used this to identify four goals for the new home screen:</p>
-            <ul>
-                <li>Be more aware of its context (for example in a meeting room) and be useful in that context.</li>
-                <li>It needs to clearly signpost how to share your screen to the screen</li>
-                <li>Be flexible and adapt to our customers’ needs. For example, to support custom imagery and logos </li>
-                <li>It’s our end-users’ first impression of Airtame and a desire within Airtame to create a design which was more easily recognisable as Airtame without being heavily branded</li>
-            </ul>
-            <p>
-            <img loading="lazy" src="assets/img/homescreen-meeting-organiser-needs.jpg" alt="Airtame home screen in action" class="img-fluid"> </p>
-            <p class="caption tight">An exploration of the thoughts and needs of a meeting organiser when running a meeting</p>
-            <div class="spacer"></div>
-            <div class="spacer"></div>
-        </div>
-        <div class="light-grey">
-    <div class="container">
-        <div class="spacer"></div>
-        <div class="spacer"></div>
-        <h3>Validating the concept</h3>
-        <p>Given the vast variety of users that needed to be able to use Airtame, I carried out research whereby I invited the public into our office directly from the street by offering free drinks and refreshments. (Our office is located centrally in Copenhagen by the harbour, and it was a very hot Summer!)</p>
-        <p> While testing usability was important it was also important to ensure the design met the needs of our customer organisations. I validated the designs with the help of our sales team who shared early previews of the design in exchange for feedback.</p>
-    </div>
-        <div class="light-grey">
-            <div class="container">
-                <div class="spacer"></div>
-        <div class="row">
-            <div class="col-md-4"><img loading="lazy" src="assets/img/airtame-homescreen-concept-1.webp" class="img-fluid tv" alt="Concept of Airtame home screen with a background image and 1/3 calendar"></div>
-            <div class="col-md-4"><img loading="lazy" src="assets/img/airtame-homescreen-concept-2.webp" class="img-fluid tv" alt="Concept of Airtame home screen with a small calendar widget and image pane"></div>
-            <div class="col-md-4"><img loading="lazy" src="assets/img/airtame-homescreen-concept-3.webp" class="img-fluid tv" alt="Concept of Airtame home screen with a large calendar widget"></div>
-        </div>
-        <p class="caption">During this process I tested and iterated through many different designs</p>
-        <div class="spacer"></div>
-        <div class="spacer"></div>
-    </div>
-    </div>
+    <main class="company">
+        <!-- The wall text -->
+        <section class="company-intro grid" aria-labelledby="project-name">
+            <div class="company-summary enter">
+                <h1 class="label company-heading" id="project-name"><span>Home screen</span> <span class="company-years">2018–2019</span></h1>
+                <p class="company-text">The home screen is the first thing people see when they walk into a room with Airtame, and it’s on show all day. I&nbsp;led its redesign, from the first idea to launch in mid-2019. The new one shows the room’s name, what’s on and how to share, and each customer can make it their own. It became Airtame’s default home&nbsp;screen.</p>
+            </div>
 
-</div>
-<div class="spacer"></div>
-<div class="container">
-    
-            <h3>Build, release and validation:</h3>
-            <p>I pushed for a gradual rollout of the new home screen. Many of Airtame's customers work in highly customised, locked-down environments and prefer to adopt features incrementally.</p>
-            <p>We initially released to a select group of close customers in exchange for feedback, then released the home screen as an optional feature, before finally making it the default Airtame experience. This approach allowed us to incorporate feedback on an ongoing basis throughout development.</p>
-            <div class="spacer"></div>
-            <img loading="lazy" src="assets/img/airtame-homescreen-dropbox.webp" alt="Airtame customised for enterprise use" class="img-fluid">
-            <p class="caption">Airtame home screen is designed to be highly customisable and easily adapt to customer brands</p>
-            <div class="spacer"></div>
+            <div class="company-fact enter">
+                <h2 class="label">Role</h2>
+                <p>Lead designer</p>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Company</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/airtame.html"><span class="item-title">Airtame</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- One exhibit per chapter. Read down the headings, they tell the story. -->
+        <div class="exhibits">
+            <!-- The problem -->
+            <section class="exhibit grid enter" id="problem" aria-labelledby="problem-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="problem-title">The screen is always on, so let’s make it useful</h2>
+                        <p class="exhibit-text">The old home screen showed how to connect, over a background image an IT administrator could set. It was on all day in meeting rooms and classrooms, yet did nothing else for the people in them: a wasted opportunity. Customer feedback said the same. People asked to customise it and for things like a clock, and many put printed guides beside the screen, because its own instructions weren’t&nbsp;enough.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>The new home screen, in an art&nbsp;room</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/airtame-homescreen-art-room.webp" width="2634" height="1780" alt="The new Airtame home screen on a TV in an art room: the room’s name, what’s on now and next, how to share, and an artwork" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Mapping the people -->
+            <section class="exhibit grid" id="people" aria-labelledby="people-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="people-title">Start with the people in the room</h2>
+                        <p class="exhibit-text">Working with a product manager, I&nbsp;went through customer feedback and past research to map out the people who use Airtame and the situations they use it in, such as a meeting organiser running a&nbsp;meeting.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>A meeting organiser’s questions, before, during and&nbsp;after</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-mounted"><img src="/assets/img/homescreen-meeting-organiser-needs.jpg" width="1280" height="960" alt="Sticky notes on a wall: a meeting organiser’s questions before, during and after a meeting, such as “Is this the right room?” and “How do I connect to the screen?”" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Goals -->
+            <section class="exhibit grid" id="goals" aria-labelledby="goals-title">
+                <div class="exhibit-label">
+                    <h2 class="label" id="goals-title">Set four goals for the new screen</h2>
+                    <p class="exhibit-text">They came straight from the people who use Airtame and the situations they use it&nbsp;in.</p>
+                </div>
+                <dl class="exhibit-notes">
+                    <div class="exhibit-note">
+                        <dt class="label">Context</dt>
+                        <dd>Know where it is, a meeting room or a classroom, and be useful&nbsp;there.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Sharing</dt>
+                        <dd>Show clearly how to share your&nbsp;screen.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Flexibility</dt>
+                        <dd>Adapt to each customer, with their own images and&nbsp;logos.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">First impressions</dt>
+                        <dd>It’s often people’s first encounter with Airtame, so make it recognisably Airtame, without heavy&nbsp;branding.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Testing -->
+            <section class="exhibit grid" id="testing" aria-labelledby="testing-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="testing-title">Test with passers-by, and with customers</h2>
+                        <p class="exhibit-text">So many different people use Airtame that I&nbsp;tested designs with people off the street, tempted in with free drinks: our office was by the harbour in central Copenhagen, and it was a very hot summer. Our sales team shared early previews with customers too, in exchange for feedback. Over many rounds, we learned that a full calendar was more complex than most people needed, and risked exposing meeting details more widely than&nbsp;intended.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>One concept we tested: a photo and the day’s&nbsp;calendar</li>
+                        <li>A small calendar, and a picture beside&nbsp;it</li>
+                        <li>A large calendar, and whether the room is&nbsp;free</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-mounted"><img class="is-screen" src="/assets/img/airtame-homescreen-concept-1.webp" width="1920" height="1080" alt="A home screen concept: the room’s name over a photo of mountains, how to connect, and the day’s calendar" loading="lazy" decoding="async"></div>
+                    <div class="plate is-mounted"><img class="is-screen" src="/assets/img/airtame-homescreen-concept-2.webp" width="1920" height="1080" alt="A home screen concept with a small calendar below the room’s name, and a photo beside it" loading="lazy" decoding="async"></div>
+                    <div class="plate is-mounted"><img class="is-screen" src="/assets/img/airtame-homescreen-concept-3.webp" width="1920" height="1080" alt="A home screen concept with a large calendar, showing the room is unavailable" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- The design -->
+            <section class="exhibit grid" id="design" aria-labelledby="design-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="design-title">Show the room, what’s on and how to share</h2>
+                        <p class="exhibit-text">The new home screen leads with the room’s name and the time. Rather than a full calendar, it shows only what’s on now and what’s next, then three short steps for sharing your screen. The rest is the customer’s own: a photo or artwork, and their logo in place of&nbsp;Airtame’s.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>In a meeting room, with what’s on now and&nbsp;next</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-coloured"><img src="/assets/img/airtame-homescreen-thumb.webp" width="2400" height="1350" alt="The new home screen on a meeting room wall, beside a bookshelf: the room’s name, the meeting on now and the next one, and how to share" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Release -->
+            <section class="exhibit grid" id="release" aria-labelledby="release-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="release-title">Release in stages, then make it the default</h2>
+                        <p class="exhibit-text">Many of our customers work in locked-down, highly customised environments, and prefer to adopt new features step by step. So I&nbsp;proposed a gradual release, and we shipped it that way: first to a few close customers in exchange for feedback, then as an option, and finally as the default. Their feedback fed into the design at every&nbsp;stage.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>Customised for Dropbox, with its logo and&nbsp;artwork</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/airtame-homescreen-dropbox.webp" width="2634" height="1780" alt="The home screen customised for Dropbox, with its logo and an illustration" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
         </div>
-    </div>
+
+        <div class="company-end grid">
+            <nav class="group" aria-labelledby="more-airtame">
+                <h2 class="group-title" id="more-airtame">More from Airtame</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/airtame-desktop-app.html"><span class="item-title">Desktop app</span></a></li>
+                </ul>
+            </nav>
+
+            <nav class="group" aria-labelledby="more-work">
+                <h2 class="group-title" id="more-work">More work</h2>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span> <span class="item-meta">2022–present</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </main>
-    <!--More Work-->
-    <div class="container" id="MoreWork"></div>
-    <script>renderMoreWork('AirtameHomescreen');</script>
 
-    <!--Footer-->
-    <div class="container" id="Footer"></div>
-    <script>renderFooter();</script>
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
+
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
     <script>

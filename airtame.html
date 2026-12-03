@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Airtame - Andrew Denty</title>
+    <meta name="author" content="Andrew Denty">
+    <meta name="description" content="Airtame lets people present wirelessly to any screen. I led the redesign of the Airtame home screen and made the Airtame desktop app easier to use.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.andrewdenty.com/airtame.html">
+    <meta property="og:title" content="Airtame - Andrew Denty">
+    <meta property="og:description" content="Airtame lets people present wirelessly to any screen. I led the redesign of the Airtame home screen and made the Airtame desktop app easier to use.">
+    <meta property="og:image" content="https://www.andrewdenty.com/assets/img/airtame-homescreen-thumb.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@andrewdenty">
+    <link rel="canonical" href="https://www.andrewdenty.com/airtame.html">
+
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/company.css">
+    <link rel="stylesheet" href="/assets/css/lightbox.css">
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/lightbox.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html" aria-current="true">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
+
+    <main class="company">
+        <!-- The wall text -->
+        <section class="company-intro grid" aria-labelledby="company-name">
+            <div class="company-summary enter">
+                <h1 class="label company-heading" id="company-name"><span>Airtame</span> <span class="company-years">2018–2020</span></h1>
+                <p class="company-text">Airtame is a device that lets people present wirelessly to a screen or projector from any computer or device. Millions of people share their screens with it every day. I&nbsp;led the redesign of its home screen, the first thing people see in a room with Airtame, and of its desktop app, to make it easy for people using it for the first&nbsp;time.</p>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="https://airtame.com" target="_blank" rel="noopener"><span class="item-title">airtame.com</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Role</h2>
+                <p>Senior Product Designer</p>
+            </div>
+
+            <nav class="company-fact enter" aria-labelledby="projects">
+                <h2 class="label" id="projects">Projects</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="#home-screen"><span class="item-title">Home screen</span></a></li>
+                    <li class="item-row"><a class="item" href="#desktop-app"><span class="item-title">Desktop app</span></a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <div class="exhibits">
+            <!-- Home screen -->
+            <section class="exhibit grid enter" id="home-screen" aria-labelledby="home-screen-title">
+                <div class="exhibit-label">
+                    <h2 class="label exhibit-heading" id="home-screen-title"><span>Home screen</span> <span class="exhibit-years">2018–2019</span></h2>
+                    <p class="exhibit-text">The home screen is what people see when they walk into a room with Airtame, whenever no one is sharing. It used to show little more than how to connect. I&nbsp;led its redesign, from the first idea to launch in mid-2019, making it useful in the room and easy for each customer to make their&nbsp;own.</p>
+                    <ul class="item-list">
+                        <li class="item-row">
+                            <a class="item" href="/airtame-homescreen.html"><span class="item-title">Read the case study</span></a>
+                            <svg class="item-icon item-icon--next" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h8.55M8.08 3.58 12.5 8l-4.42 4.42" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Each plate is a link to the case study, so no numbers or captions (pointer only: the link above is the one in the tab order) -->
+                <div class="exhibit-media">
+                    <a class="plate is-wide" href="/airtame-homescreen.html" tabindex="-1"><img src="/assets/img/airtame-homescreen-art-room.webp" width="2634" height="1780" alt="The Airtame home screen on a TV in an art room: the room’s name, what’s on now and next, how to share, and an artwork" decoding="async"></a>
+                    <a class="plate is-coloured" href="/airtame-homescreen.html" tabindex="-1"><img src="/assets/img/airtame-homescreen-thumb.webp" width="2400" height="1350" alt="The Airtame home screen on a meeting room wall, beside a bookshelf" decoding="async"></a>
+                    <a class="plate is-fitted" href="/airtame-homescreen.html" tabindex="-1"><img src="/assets/img/airtame-homescreen-dropbox.webp" width="2634" height="1780" alt="The Airtame home screen customised for Dropbox, with its logo and an illustration" decoding="async"></a>
+                </div>
+            </section>
+
+            <!-- Desktop app -->
+            <section class="exhibit grid" id="desktop-app" aria-labelledby="desktop-app-title">
+                <div class="exhibit-label">
+                    <h2 class="label exhibit-heading" id="desktop-app-title"><span>Desktop app</span> <span class="exhibit-years">2019–2020</span></h2>
+                    <p class="exhibit-text">The Airtame app lets people share their screen from their computer. I&nbsp;led its redesign around the first time someone uses it: easier to find, to connect with and to present with. In testing, new users started sharing faster, and it shipped as version&nbsp;4.0.</p>
+                    <ul class="item-list">
+                        <li class="item-row">
+                            <a class="item" href="/airtame-desktop-app.html"><span class="item-title">Read the case study</span></a>
+                            <svg class="item-icon item-icon--next" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h8.55M8.08 3.58 12.5 8l-4.42 4.42" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Each plate is a link to the case study, so no numbers or captions (pointer only: the link above is the one in the tab order) -->
+                <div class="exhibit-media">
+                    <a class="plate is-wide is-coloured" href="/airtame-desktop-app.html" tabindex="-1"><img src="/assets/img/airtame-desktop-app.webp" width="2400" height="1560" alt="The Airtame app on macOS, sharing to a meeting room, with more rooms to add below" loading="lazy" decoding="async"></a>
+                    <a class="plate is-fitted" href="/airtame-desktop-app.html" tabindex="-1"><img src="/assets/img/airtame-windows-hover.webp" width="2400" height="1561" alt="The Airtame app on Windows, searching for a meeting room" loading="lazy" decoding="async"></a>
+                    <a class="plate is-mounted" href="/airtame-desktop-app.html" tabindex="-1"><img src="/assets/img/streaming-notification.webp" width="1444" height="367" alt="The Airtame controls below the menu bar while sharing: window or screen, sound and stop" loading="lazy" decoding="async"></a>
+                </div>
+            </section>
+        </div>
+
+        <nav class="company-end grid" aria-labelledby="more-work">
+            <div class="group">
+                <h2 class="group-title" id="more-work">More work</h2>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span> <span class="item-meta">2022–present</span></a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJHC6WCBP');
+    </script>
+</body>
+
+</html>

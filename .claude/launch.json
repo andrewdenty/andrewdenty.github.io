@@ -10,7 +10,7 @@
     {
       "name": "Worktree site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8001"],
+      "runtimeArgs": ["-c", "import http.server as s\nclass H(s.SimpleHTTPRequestHandler):\n    def end_headers(self):\n        self.send_header('Cache-Control', 'no-store')\n        super().end_headers()\ns.ThreadingHTTPServer(('', 8001), H).serve_forever()\n"],
       "port": 8001
     },
     {

@@ -3,10 +3,13 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Andrew Denty - Director of Design at ShopMy</title>
     <meta name="author" content="Andrew Denty">
     <meta name="description" content="I’m Andrew Denty, Director of Design at ShopMy, based in Copenhagen. A selection of product design work and writing.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.andrewdenty.com/">
@@ -16,112 +19,129 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@andrewdenty">
     <link rel="canonical" href="https://www.andrewdenty.com/">
-    <!-- Fonts -->
+    <!-- Who this site is about, for search engines. Keep it in step with the title, the bio and the footer's links. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.andrewdenty.com/#website",
+                "url": "https://www.andrewdenty.com/",
+                "name": "Andrew Denty"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://www.andrewdenty.com/#person",
+                "name": "Andrew Denty",
+                "url": "https://www.andrewdenty.com/",
+                "jobTitle": "Director of Design",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "ShopMy",
+                    "url": "https://shopmy.us/"
+                },
+                "homeLocation": {
+                    "@type": "Place",
+                    "name": "Copenhagen, Denmark"
+                },
+                "sameAs": [
+                    "https://www.linkedin.com/in/andrewdenty/",
+                    "https://www.instagram.com/andrewdenty/"
+                ]
+            }
+        ]
+    }
+    </script>
 
-    <!-- Styling -->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
-
-    <style>
-        /** Sizing specific stuff **/
-
-        @media (max-width: 967px) {
-        body {font-size:28px;}
-        }  
-        
-        @media (min-width: 967px) {
-        body {font-size:34px;}
-        }
-
-        /** Main Styles **/
-
-        body {font-family: "DM Sans", sans-serif; font-weight: 500;background:#FAFAFA;}
-        h1 {color:#22bee3;font-weight:700;font-size: 130%;;margin-top:16vh;margin-bottom:4vh}
-        a {color:inherit;transition: 0.2s;text-decoration: none;}
-        p, ul, ol  {color:#343b42;font-size: 67%;line-height:160%;font-weight:500;max-width:580px}
-        a:hover {border-bottom: 1px solid;}
-
-        /** SVG Social icons**/
-        
-        svg { fill:#343b42; margin-right:8px;width: 24px; height: 24px; }
-        svg:hover { fill: #F6714F; }
-        .icon {border-bottom:none;}
-        .icon:hover {border-bottom:none;}
-
-
-        /** Animations **/
-
-        .animated {
-        -webkit-animation-duration: 2s;
-        animation-duration: 2s;
-        -webkit-animation-fill-mode: both;
-        animation-fill-mode: both;
-        }
-
-
-        /** Fadeindown **/ 
-
-        @-webkit-keyframes fadeInDown {
-        0% {
-            opacity: 0;
-            -webkit-transform: translateY(-5px);
-            transform: translateY(-5px);
-        }
-
-        100% {
-            opacity: 1;
-            -webkit-transform: translateY(0);
-            transform: translateY(0);
-        }
-        }
-
-        @keyframes fadeInDown {
-        0% {
-            opacity: 0;
-            -webkit-transform: translateY(-5px);
-            -ms-transform: translateY(-5px);
-            transform: translateY(-5px);
-        }
-
-        100% {
-            opacity: 1;
-            -webkit-transform: translateY(0);
-            -ms-transform: translateY(0);
-            transform: translateY(0);
-        }
-        }
-
-        .fadeInDown {
-        -webkit-animation-name: fadeInDown;
-        animation-name: fadeInDown;
-        }
-    </style>
-
-    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-   
-
-
-    <!-- preloading elements -->
-    <link rel="dns-prefetch" href="https://www.parttimebackpacker.com">
-
-
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/site.js" defer></script>
 </head>
 
 <body>
-    <main>
-        <div class="container">
-            <div class="content animated fadeInDown">
-                <h1>Andrew Denty</h1>
-               <p>Hi, I’m Andrew, Director of Design at <a href="https://shopmy.us/" target="_blank" rel="noopener">ShopMy</a>, based in Copenhagen. I also lead design for <a href="https://thingtesting.com/" target="_blank" rel="noopener">Thingtesting</a>.</p>
-                <p>Here's a <a  href="work.html">selection of my work</a>. I also occasionally enjoy <a  href="https://www.andrewdenty.com/blog/">writing about design</a>.</p>
-                <p>I was previously on a quest to write about every country in the world at <a href="https://www.parttimebackpacker.com/">the part-time backpacker</a>.</p>
-                <p>
-                    <a class="icon" href="https://uk.linkedin.com/in/andrewdenty/" target="_blank" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"/></svg></a>
-                     <a class="icon" href="https://www.instagram.com/andrewdenty/" target="_blank" aria-label="Instagram">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.829 6.302c-.738-.034-.96-.04-2.829-.04s-2.09.007-2.828.04c-1.899.087-2.783.986-2.87 2.87-.033.738-.041.959-.041 2.828s.008 2.09.041 2.829c.087 1.879.967 2.783 2.87 2.87.737.033.959.041 2.828.041 1.87 0 2.091-.007 2.829-.041 1.899-.086 2.782-.988 2.87-2.87.033-.738.04-.96.04-2.829s-.007-2.09-.04-2.828c-.088-1.883-.973-2.783-2.87-2.87zm-2.829 9.293c-1.985 0-3.595-1.609-3.595-3.595 0-1.985 1.61-3.594 3.595-3.594s3.595 1.609 3.595 3.594c0 1.985-1.61 3.595-3.595 3.595zm3.737-6.491c-.464 0-.84-.376-.84-.84 0-.464.376-.84.84-.84.464 0 .84.376.84.84 0 .463-.376.84-.84.84zm-1.404 2.896c0 1.289-1.045 2.333-2.333 2.333s-2.333-1.044-2.333-2.333c0-1.289 1.045-2.333 2.333-2.333s2.333 1.044 2.333 2.333zm-2.333-12c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6.958 14.886c-.115 2.545-1.532 3.955-4.071 4.072-.747.034-.986.042-2.887.042s-2.139-.008-2.886-.042c-2.544-.117-3.955-1.529-4.072-4.072-.034-.746-.042-.985-.042-2.886 0-1.901.008-2.139.042-2.886.117-2.544 1.529-3.955 4.072-4.071.747-.035.985-.043 2.886-.043s2.14.008 2.887.043c2.545.117 3.957 1.532 4.071 4.071.034.747.042.985.042 2.886 0 1.901-.008 2.14-.042 2.886z"/></svg></a></p>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" aria-current="page">About</a>
+            <a href="/work.html">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
+
+    <main class="about">
+        <h1 class="visually-hidden">Andrew Denty, Director of Design at ShopMy</h1>
+
+        <div class="grid about-grid">
+            <section class="about-list about-intro enter" aria-labelledby="about">
+                <div class="about-heading">
+                    <h2 class="label" id="about">About me</h2>
+                    <div class="audience" role="group" aria-label="Who’s reading?">
+                        <span class="audience-for" aria-hidden="true">For</span>
+                        <button class="audience-option" type="button" data-audience="everyone" aria-pressed="true">everyone</button>
+                        <button class="audience-option" type="button" data-audience="designers" aria-pressed="false">designers</button>
+                        <button class="audience-option" type="button" data-audience="product" aria-pressed="false"><span class="audience-long">product managers</span><span class="audience-short">PMs</span></button>
+                        <button class="audience-option" type="button" data-audience="engineers" aria-pressed="false">engineers</button>
+                    </div>
+                </div>
+                <div class="about-bios">
+                    <p class="about-bio is-active" data-audience-bio="everyone">I&nbsp;turn complicated problems into simple, useful products. Director&nbsp;of&nbsp;Design at&nbsp;ShopMy, based&nbsp;in&nbsp;Copenhagen.</p>
+                    <p class="about-bio" data-audience-bio="designers">I care about craft, and about the research that tells us which details&nbsp;matter.</p>
+                    <p class="about-bio" data-audience-bio="product">I work through the problem with you, weigh up trade&#8209;offs together and help teams ship&nbsp;incrementally.</p>
+                    <p class="about-bio" data-audience-bio="engineers">I design for the edge cases and constraints, and I’m happy in the code, building alongside&nbsp;engineers.</p>
+                </div>
+            </section>
+
+            <div class="about-links">
+                <section class="about-list about-currently enter" aria-labelledby="currently">
+                    <h2 class="label" id="currently">Currently working on</h2>
+                    <ul class="item-list">
+                        <li class="item-row">
+                            <a class="item" href="https://shopmy.us/" target="_blank" rel="noopener"><span class="item-title">ShopMy</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                        <li class="item-row">
+                            <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span></a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="about-list about-projects enter" aria-labelledby="projects">
+                    <h2 class="label" id="projects">Personal projects</h2>
+                    <ul class="item-list">
+                        <li class="item-row">
+                            <a class="item" href="https://www.gayplaces.co/" target="_blank" rel="noopener"><span class="item-title">Gay Places</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                        <li class="item-row">
+                            <a class="item" href="https://www.parttimebackpacker.com/" target="_blank" rel="noopener"><span class="item-title">The Part-Time Backpacker</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                    </ul>
+                </section>
+            </div>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
+
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
     <script>
@@ -130,7 +150,6 @@
         gtag('js', new Date());
         gtag('config', 'G-NEJHC6WCBP');
     </script>
-
 </body>
 
 </html>

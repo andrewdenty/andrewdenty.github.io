@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Work — styles for work.html only, loaded after site.css.
+   One row per project in two columns on the page grid: the name, years and
+   description on the left (columns 1–4, as wide as the About bio), two empty
+   columns in the middle, and the image across the right half (7–12). Under
+   the description, a link on to the company's page ("See the work"); the
+   image links there too.
+   ========================================================================== */
+
+.work {
+  flex: 1 0 auto;
+  padding: 120px var(--margin);
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  align-items: start;
+}
+
+/* Each row arrives a beat after the one above. */
+.project:nth-child(2) {
+  --enter-delay: 0.1s;
+}
+
+.project:nth-child(3) {
+  --enter-delay: 0.2s;
+}
+
+.project-text {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / span 4;
+  gap: 12px;
+}
+
+/* Like the About columns: a grey heading (the name, then the years in a
+   lighter grey), with the description below in the main text colour. */
+.project-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* Beside its picture, the heading hangs from the tops of its capitals, not
+   from the top of its line, which leaves them about 6px below the picture's
+   top edge and the text looking dropped. So the first thing the eye lines up
+   (the top of "Thingtesting", the top of the picture) is level. Where the
+   browser can't trim the line (text-box), the text is raised by hand. */
+@media (min-width: 1024px) {
+  .project-heading > span {
+    text-box: trim-start cap alphabetic;
+  }
+
+  @supports not (text-box: trim-start cap alphabetic) {
+    .project-text {
+      margin-top: -6px;
+    }
+  }
+}
+
+/* Then the link on, as after a case study's text on a company's page: 20px
+   under the description, ending in the glass circle (site.css). */
+.project-more {
+  align-self: flex-start;
+  margin: 8px 0 0;
+}
+
+
+.project-years {
+  color: var(--color-text-muted);
+}
+
+.project-description {
+  max-width: 33em; /* the About bio's measure, as on the company pages */
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  line-height: var(--text-label-line-height);
+}
+
+/* The image: cropped to 16:9, its top level with the name. It's a link to
+   the company's page too (out of the tab order: the text link is the one
+   to tab to). Pointing at it, or at the text link (or tabbing to that),
+   zooms it in 2%: a slow push, over 0.8s on the curve the arrows and the
+   badge ease on, so it starts at once and settles gently. */
+.project-media {
+  display: block;
+  grid-column: 7 / span 6;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-background-hover);
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* The text link's own hover (it greys, and its circle eases on) is kept for
+   the link itself: pointing at the image zooms the image and leaves the
+   link alone, so that small move is always there to see on reaching it. */
+@media (hover: hover) {
+  .project-media:hover img,
+  .project:has(.project-link:hover) .project-media img {
+    transform: scale(1.02);
+  }
+}
+
+.project:has(.project-link:focus-visible) .project-media img {
+  transform: scale(1.02);
+}
+
+/* Below 1024px a project stacks: name and years, the description, then the
+   image across the full width. */
+@media (max-width: 1023px) {
+  .work {
+    padding: 64px var(--margin) 96px;
+  }
+
+  .project-list {
+    gap: 64px;
+  }
+
+  .project {
+    row-gap: 24px; /* a little more than the 20px above the link, so the link stays with its text */
+  }
+
+  .project-text,
+  .project-media {
+    grid-column: 1 / -1;
+  }
+
+  .project-description {
+    max-width: 36em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-media:hover img,
+  .project:has(.project-link:hover) .project-media img,
+  .project:has(.project-link:focus-visible) .project-media img {
+    transform: none;
+  }
+}

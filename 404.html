@@ -3,55 +3,28 @@
 
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Page not found - Andrew Denty</title>
     <meta name="author" content="Andrew Denty">
     <meta name="description" content="Page not found.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
 
-    <!-- Shared components -->
-    <script src="/assets/js/shared.js"></script>
-
-    <!-- Styling -->
-    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
-    <script src="/assets/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="/assets/css/style.css">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-
-    <style>
-        .not-found {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 120px 0 160px;
-            text-align: center;
-        }
-
-        .not-found-code {
-            font-size: 136px;
-            font-weight: 700;
-            line-height: 1;
-            color: #222;
-            margin-bottom: 24px;
-        }
-
-        .not-found-home {
-            color: #707070;
-            text-decoration: underline;
-            border-bottom: none;
-        }
-
-        .not-found-home:hover {
-            color: #F6714F;
-            border-bottom: none;
-        }
-
-        .not-found p {
-            margin-bottom: 4px;
-        }
-
-</style>
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <script src="/assets/js/site.js" defer></script>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
@@ -64,21 +37,35 @@
 </head>
 
 <body>
-    <div id="Header"></div>
-    <script>renderHeader();</script>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
 
-    <main>
-        <div class="container">
-            <div class="not-found">
-                <div class="not-found-code">404</div>
-                <p>This page isn't in the design system.</p>
-                <p><a class="not-found-home" href="/">Take me home</a></p>
+    <main class="article-page">
+        <article class="article enter">
+            <header class="article-hero">
+                <h1>Page not found</h1>
+                <p class="article-subtitle">404</p>
+            </header>
+            <div class="article-copy">
+                <p>This page isn’t in the design system. <a href="/">Take me home</a>.</p>
             </div>
-        </div>
+        </article>
     </main>
 
-    <div class="container" id="Footer"></div>
-    <script>renderFooter();</script>
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
 </body>
 
 </html>
