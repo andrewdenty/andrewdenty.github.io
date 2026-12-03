@@ -19,6 +19,40 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@andrewdenty">
     <link rel="canonical" href="https://www.andrewdenty.com/">
+    <!-- Who this site is about, for search engines. Keep it in step with the title, the bio and the footer's links. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.andrewdenty.com/#website",
+                "url": "https://www.andrewdenty.com/",
+                "name": "Andrew Denty"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://www.andrewdenty.com/#person",
+                "name": "Andrew Denty",
+                "url": "https://www.andrewdenty.com/",
+                "jobTitle": "Director of Design",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "ShopMy",
+                    "url": "https://shopmy.us/"
+                },
+                "homeLocation": {
+                    "@type": "Place",
+                    "name": "Copenhagen, Denmark"
+                },
+                "sameAs": [
+                    "https://www.linkedin.com/in/andrewdenty/",
+                    "https://www.instagram.com/andrewdenty/"
+                ]
+            }
+        ]
+    }
+    </script>
 
     <link rel="icon" type="image/png" href="/assets/img/favicon.png">
     <script>
@@ -37,89 +71,76 @@
 
 <body>
     <header class="site-header">
-        <a class="brand" href="/" aria-current="page">Andrew Denty</a>
-        <div class="theme-control">
-            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-            </button>
-            <span class="theme-toggle-label" aria-hidden="true">Dark</span>
-        </div>
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" aria-current="page">About</a>
+            <a href="/work.html">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
     </header>
 
-    <main class="home">
+    <main class="about">
         <h1 class="visually-hidden">Andrew Denty, Director of Design at ShopMy</h1>
 
-        <p class="intro">Hi, I’m Andrew, Director of Design at <a href="https://shopmy.us/" target="_blank" rel="noopener">ShopMy<span class="visually-hidden"> (opens in a new tab)</span></a>, based in Copenhagen. I also lead design for <a href="https://thingtesting.com/" target="_blank" rel="noopener">Thingtesting<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        <div class="grid about-grid">
+            <section class="about-list about-intro enter" aria-labelledby="about">
+                <div class="about-heading">
+                    <h2 class="label" id="about">About me</h2>
+                    <div class="audience" role="group" aria-label="Who’s reading?">
+                        <span class="audience-for" aria-hidden="true">For</span>
+                        <button class="audience-option" type="button" data-audience="everyone" aria-pressed="true">everyone</button>
+                        <button class="audience-option" type="button" data-audience="designers" aria-pressed="false">designers</button>
+                        <button class="audience-option" type="button" data-audience="product" aria-pressed="false"><span class="audience-long">product managers</span><span class="audience-short">PMs</span></button>
+                        <button class="audience-option" type="button" data-audience="engineers" aria-pressed="false">engineers</button>
+                    </div>
+                </div>
+                <div class="about-bios">
+                    <p class="about-bio is-active" data-audience-bio="everyone">I&nbsp;turn complicated problems into simple, useful products. Director&nbsp;of&nbsp;Design at&nbsp;ShopMy, based&nbsp;in&nbsp;Copenhagen.</p>
+                    <p class="about-bio" data-audience-bio="designers">I care about craft, and about the research that tells us which details&nbsp;matter.</p>
+                    <p class="about-bio" data-audience-bio="product">I work through the problem with you, weigh up trade&#8209;offs together and help teams ship&nbsp;incrementally.</p>
+                    <p class="about-bio" data-audience-bio="engineers">I design for the edge cases and constraints, and I’m happy in the code, building alongside&nbsp;engineers.</p>
+                </div>
+            </section>
 
-        <div class="home-layout">
-            <div class="menu">
-
-                <section class="group" aria-labelledby="work">
-                    <h2 class="group-title" id="work"><a class="group-link" href="/work.html">Work</a></h2>
+            <div class="about-links">
+                <section class="about-list about-currently enter" aria-labelledby="currently">
+                    <h2 class="label" id="currently">Currently working on</h2>
                     <ul class="item-list">
-                        <li class="item-row item-row--icon" data-preview="/assets/img/previews/shopmy.png" data-preview-kind="logo">
-                            <a class="item" href="https://shopmy.us/" target="_blank" rel="noopener"><span class="item-title">ShopMy</span><span class="item-meta">2025–present</span><span class="visually-hidden">(opens in a new tab)</span></a>
-                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <li class="item-row">
+                            <a class="item" href="https://shopmy.us/" target="_blank" rel="noopener"><span class="item-title">ShopMy</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </li>
-                        <li class="item-row" data-preview="/assets/img/previews/thingtesting.webp">
-                            <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span><span class="item-meta">2022–present</span></a>
-                        </li>
-                        <li class="item-row" data-preview="/assets/img/previews/airtame.webp">
-                            <a class="item" href="/airtame.html"><span class="item-title">Airtame</span><span class="item-meta">2018–2020</span></a>
+                        <li class="item-row">
+                            <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span></a>
                         </li>
                     </ul>
                 </section>
 
-                <section class="group" aria-labelledby="projects">
-                    <h2 class="group-title" id="projects">Personal Projects</h2>
+                <section class="about-list about-projects enter" aria-labelledby="projects">
+                    <h2 class="label" id="projects">Personal projects</h2>
                     <ul class="item-list">
-                        <li class="item-row item-row--icon" data-preview="/assets/img/previews/gay-places.png">
-                            <a class="item" href="https://www.gayplaces.co/" target="_blank" rel="noopener"><span class="item-title">Gay Places</span><span class="item-meta">2026</span><span class="visually-hidden">(opens in a new tab)</span></a>
-                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <li class="item-row">
+                            <a class="item" href="https://www.gayplaces.co/" target="_blank" rel="noopener"><span class="item-title">Gay Places</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </li>
+                        <li class="item-row">
+                            <a class="item" href="https://www.parttimebackpacker.com/" target="_blank" rel="noopener"><span class="item-title">The Part-Time Backpacker</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </li>
                     </ul>
                 </section>
-
-                <section class="group" aria-labelledby="writing">
-                    <h2 class="group-title" id="writing">Writing</h2>
-                    <ul class="item-list">
-                        <li class="item-row item-row--icon">
-                            <a class="item" href="https://www.andrewdenty.com/blog/" target="_blank" rel="noopener"><span class="item-title">Thoughts on design</span><span class="visually-hidden">(opens in a new tab)</span></a>
-                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </li>
-                        <li class="item-row item-row--icon">
-                            <a class="item" href="https://www.parttimebackpacker.com/" target="_blank" rel="noopener"><span class="item-title">The Part-Time Backpacker</span><span class="visually-hidden">(opens in a new tab)</span></a>
-                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </li>
-                    </ul>
-                </section>
-
-                <section class="group" aria-label="Contact">
-                    <ul class="item-list">
-                        <li class="item-row item-row--icon">
-                            <a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden">(opens in a new tab)</span></a>
-                            <svg class="item-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M5 4.75h6.25V11M11.05 4.95 4.75 11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </li>
-                        <li class="item-row item-row--text">
-                            <a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a>
-                            <span class="item-trailing" aria-hidden="true">Copy</span>
-                            <span class="visually-hidden" role="status"></span>
-                        </li>
-                    </ul>
-                </section>
-
-                <section class="group" aria-labelledby="location">
-                    <h2 class="group-title" id="location">Copenhagen</h2>
-                    <p class="location"><span class="location-sky" aria-hidden="true"></span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></p>
-                </section>
-
-            </div>
-
-            <div class="preview-panel" aria-hidden="true">
-                <div class="preview-frame"></div>
             </div>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>

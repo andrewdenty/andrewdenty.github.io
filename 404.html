@@ -39,16 +39,15 @@
 <body>
     <header class="site-header">
         <a class="brand" href="/">Andrew Denty</a>
-        <div class="theme-control">
-            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-            </button>
-            <span class="theme-toggle-label" aria-hidden="true">Dark</span>
-        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
     </header>
 
     <main class="article-page">
-        <article class="article">
+        <article class="article enter">
             <header class="article-hero">
                 <h1>Page not found</h1>
                 <p class="article-subtitle">404</p>
@@ -58,6 +57,15 @@
             </div>
         </article>
     </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
 </body>
 
 </html>

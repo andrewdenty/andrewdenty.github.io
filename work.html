@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Work - Andrew Denty</title>
     <meta name="author" content="Andrew Denty">
-    <meta name="description" content="Selected product design work by Andrew Denty.">
+    <meta name="description" content="Product design work by Andrew Denty: leading design across Thingtesting, a product review platform, and redesigning Airtame’s home screen and desktop app.">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.andrewdenty.com/work.html">
     <meta property="og:title" content="Work - Andrew Denty">
-    <meta property="og:description" content="Selected product design work by Andrew Denty.">
+    <meta property="og:description" content="Product design work by Andrew Denty: leading design across Thingtesting, a product review platform, and redesigning Airtame’s home screen and desktop app.">
     <meta property="og:image" content="https://www.andrewdenty.com/assets/img/thingtesting-thumb.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@andrewdenty">
@@ -39,46 +39,50 @@
 <body>
     <header class="site-header">
         <a class="brand" href="/">Andrew Denty</a>
-        <div class="theme-control">
-            <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-            </button>
-            <span class="theme-toggle-label" aria-hidden="true">Dark</span>
-        </div>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html" aria-current="page">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
     </header>
 
-    <main class="home">
-        <div class="work">
+    <main class="work">
+        <h1 class="visually-hidden">Work</h1>
 
-            <section class="group" aria-labelledby="work">
-                <h1 class="group-title" id="work">Work</h1>
-                <ul class="item-list project-list">
-                    <li class="project">
-                        <div class="project-text">
-                            <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span><span class="item-meta">2022–present</span></a>
-                            <p class="project-description">A product review and discovery platform helping consumers buy better. I led design across the full product — from onboarding and discovery to community and brand.</p>
-                        </div>
-                        <div class="project-media"><img src="/assets/img/previews/thingtesting.webp" width="1344" height="751" alt="The Thingtesting homepage" decoding="async"></div>
-                    </li>
-                    <li class="project">
-                        <div class="project-text">
-                            <a class="item" href="/airtame.html#home-screen"><span class="item-title">Airtame Home Screen</span><span class="item-meta">2018–2020</span></a>
-                            <p class="project-description">Redesigning the home screen experience for Airtame’s wireless screen sharing devices — making it more useful, more beautiful, and easier to manage at scale.</p>
-                        </div>
-                        <div class="project-media"><img src="/assets/img/previews/airtame.webp" width="1344" height="756" alt="The Airtame home screen on a meeting room TV" decoding="async"></div>
-                    </li>
-                    <li class="project">
-                        <div class="project-text">
-                            <a class="item" href="/airtame.html#desktop-app"><span class="item-title">The Airtame App</span><span class="item-meta">2018–2020</span></a>
-                            <p class="project-description">Making the Airtame app easier to use — simplifying the connection flow and reducing friction for the millions of people sharing screens every day.</p>
-                        </div>
-                        <div class="project-media"><img src="/assets/img/previews/airtame-app.webp" width="1344" height="757" alt="The Airtame desktop app" loading="lazy" decoding="async"></div>
-                    </li>
-                </ul>
-            </section>
-
-        </div>
+        <ul class="project-list">
+            <li class="project grid enter">
+                <div class="project-text">
+                    <h2 class="label project-heading"><span class="project-name">Thingtesting</span> <span class="project-years">2022–present</span></h2>
+                    <p class="project-description">A product review and discovery platform helping people buy better. I&nbsp;led design across the full product, from onboarding and discovery to community and&nbsp;brand.</p>
+                    <p class="item-row project-more">
+                        <a class="item project-link" href="/thingtesting.html"><span class="item-title">See the work</span><span class="visually-hidden"> at Thingtesting</span></a>
+                        <svg class="item-icon item-icon--next" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h8.55M8.08 3.58 12.5 8l-4.42 4.42" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </p>
+                </div>
+                <a class="project-media" href="/thingtesting.html" tabindex="-1"><img src="/assets/img/previews/thingtesting.webp" srcset="/assets/img/previews/thingtesting.webp 1344w, /assets/img/previews/thingtesting-2400.webp 2400w" sizes="(min-width: 1024px) 43vw, 89vw" width="1344" height="751" alt="The Thingtesting homepage" decoding="async"></a>
+            </li>
+            <li class="project grid enter">
+                <div class="project-text">
+                    <h2 class="label project-heading"><span class="project-name">Airtame</span> <span class="project-years">2018–2020</span></h2>
+                    <p class="project-description">Wireless screen sharing for meeting rooms and classrooms, used by millions of people every day. I&nbsp;led the redesign of its home screen and of its desktop&nbsp;app.</p>
+                    <p class="item-row project-more">
+                        <a class="item project-link" href="/airtame.html"><span class="item-title">See the work</span><span class="visually-hidden"> at Airtame</span></a>
+                        <svg class="item-icon item-icon--next" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h8.55M8.08 3.58 12.5 8l-4.42 4.42" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </p>
+                </div>
+                <a class="project-media" href="/airtame.html" tabindex="-1"><img src="/assets/img/previews/airtame.webp" srcset="/assets/img/previews/airtame.webp 1344w, /assets/img/previews/airtame-2400.webp 2400w" sizes="(min-width: 1024px) 43vw, 89vw" width="1344" height="756" alt="The Airtame home screen on a meeting room TV" decoding="async"></a>
+            </li>
+        </ul>
     </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>

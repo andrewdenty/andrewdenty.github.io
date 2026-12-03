@@ -1,14 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Redirecting…</title>
-  <!-- This page moved. Kept as a redirect so old links keep working. -->
-  <meta http-equiv="refresh" content="0; url=/thingtesting.html#product-testing">
-  <link rel="canonical" href="https://www.andrewdenty.com/thingtesting.html">
-  <script>location.replace('/thingtesting.html#product-testing');</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try It at Thingtesting - Andrew Denty</title>
+    <meta name="author" content="Andrew Denty">
+    <meta name="description" content="Try It turned Thingtesting’s growth into revenue: money back for shoppers who try new products, more sales in stores for brands. How I led its design.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.andrewdenty.com/thingtesting-try-it.html">
+    <meta property="og:title" content="Try It at Thingtesting - Andrew Denty">
+    <meta property="og:description" content="Try It turned Thingtesting’s growth into revenue: money back for shoppers who try new products, more sales in stores for brands. How I led its design.">
+    <meta property="og:image" content="https://www.andrewdenty.com/assets/img/product-testing-overview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@andrewdenty">
+    <link rel="canonical" href="https://www.andrewdenty.com/thingtesting-try-it.html">
+
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/company.css">
+    <link rel="stylesheet" href="/assets/css/lightbox.css">
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/lightbox.js" defer></script>
 </head>
+
 <body>
-  <p><a href="/thingtesting.html#product-testing">Redirecting to Thingtesting…</a></p>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html" aria-current="true">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
+
+    <main class="company">
+        <!-- The wall text -->
+        <section class="company-intro grid" aria-labelledby="project-name">
+            <div class="company-summary enter">
+                <h1 class="label company-heading" id="project-name"><span>Try It</span> <span class="company-years">2023–2025</span></h1>
+                <p class="company-text">Try It turned Thingtesting’s organic growth into revenue. People buy a new product in a store, upload the receipt and get money back, and brands get sales, insight and a stronger presence in retail. As lead designer, I&nbsp;took it from the first interviews with brands to launch, and kept improving it from&nbsp;there.</p>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Role</h2>
+                <p>Lead designer</p>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Company</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- One exhibit per chapter. Read down the headings, they tell the story. -->
+        <div class="exhibits">
+            <!-- The problem -->
+            <section class="exhibit grid enter" id="problem" aria-labelledby="problem-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="problem-title">Find a business model that works for brands and shoppers</h2>
+                        <p class="exhibit-text">Earlier attempts to make money from brands had fallen short, mainly because Thingtesting wasn’t yet big enough for brands to see it as essential. But it was growing fast with shoppers, so the timing was right to find a business model that worked for brands and shoppers&nbsp;alike.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>Offers on Thingtesting, and the four steps to claim&nbsp;one</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/product-testing-overview.webp" width="3932" height="2212" alt="Try It offers on Thingtesting, and the four steps of one: register, buy in store, upload the receipt and review" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Research -->
+            <section class="exhibit grid" id="research" aria-labelledby="research-title">
+                <div class="exhibit-label">
+                    <h2 class="label" id="research-title">Brands wouldn’t pay for data, but they would pay for sales</h2>
+                    <p class="exhibit-text">We assumed brands would value Thingtesting most for its data. To test that without bias, I&nbsp;ran open-ended interviews with our <a href="https://www.learnmorefaster.com/" target="_blank" rel="noopener">bullseye customers<span class="visually-hidden"> (opens in a new tab)</span></a>: emerging brands growing fast but not yet mainstream. I&nbsp;wrote the research plan and coached the team to interview in pairs, so we learned faster. What we heard changed the plan: rather than sell data, we needed to help brands sell, above all in&nbsp;stores.</p>
+                </div>
+                <dl class="exhibit-notes">
+                    <div class="exhibit-note">
+                        <dt class="label">Data</dt>
+                        <dd>A nice-to-have. Brands wouldn’t pay for&nbsp;it.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Sales</dt>
+                        <dd>Their top priority. Every brand we spoke to was already spending to sell&nbsp;more.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Retail</dt>
+                        <dd>Brands were moving into stores as online customers got more expensive to win, and success there depended on how fast products&nbsp;sold.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Visibility</dt>
+                        <dd>Stores were a black box. Brands couldn’t see where or why people bought their&nbsp;products.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Focus -->
+            <section class="exhibit grid" id="focus" aria-labelledby="focus-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="focus-title">Start with brands moving into stores</h2>
+                        <p class="exhibit-text">Rather than build something for every brand, we focused on one group with a well-defined problem that we were well placed to solve: brands expanding into retail, who needed to drive sales in stores and measure how they were doing there. We tested many rounds of wireframes and prototypes with brands like&nbsp;these.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>Early wireframes: an email, an offer and a sample&nbsp;store</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/product-testing-wireframes.webp" width="3932" height="2212" alt="Early wireframes: an email about a new offer, the offer’s page and a store of samples to try" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Launch -->
+            <section class="exhibit grid" id="launch" aria-labelledby="launch-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="launch-title">Launch small, and stay close to brands</h2>
+                        <p class="exhibit-text">We launched with a single landing page to test demand, and the simplest version we could make. It put shoppers before brand features: people found an offer, signed up, got instructions and uploaded a receipt as proof of&nbsp;purchase.</p>
+                        <p class="exhibit-text">With brands, I&nbsp;pushed for a concierge approach, working closely with our first partners. It let us focus on the shopper experience and learn what brands needed before building tools for&nbsp;them.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>A landing page for each offer, and the steps to take&nbsp;part</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/product-testing-landing-page.webp" width="3932" height="2212" alt="Landing pages for single offers on mobile, and the steps to take part: buy in store, then upload the receipt" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Building it into Thingtesting -->
+            <section class="exhibit grid" id="build" aria-labelledby="build-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="build-title">Then build it into Thingtesting, from offers to checkout</h2>
+                        <p class="exhibit-text">Once it worked, offers moved onto Thingtesting’s product and review pages, and brands got self-serve tools to run their own campaigns, with custom landing pages and surveys. Later, brands could list all their products, and people could buy them on Thingtesting. I&nbsp;designed the cart and&nbsp;checkout.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>An offer on a brand’s page, and uploading a&nbsp;receipt</li>
+                        <li>Custom landing pages, surveys and buying on&nbsp;Thingtesting</li>
+                        <li>A brand’s shop on Thingtesting, and its&nbsp;cart</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/product-testing-experience.webp" width="3932" height="2213" alt="An offer on a brand’s page on Thingtesting, and uploading a receipt on mobile" loading="lazy" decoding="async"></div>
+                    <div class="plate is-wide"><img src="/assets/img/product-testing-iteration.webp" width="3932" height="2212" alt="Custom landing pages, consumer surveys and buying directly on Thingtesting" loading="lazy" decoding="async"></div>
+                    <div class="plate is-wide"><img src="/assets/img/thingtesting-shopping.webp" width="3932" height="2212" alt="A brand’s shop on Thingtesting, and its cart on mobile" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Branding -->
+            <section class="exhibit grid" id="branding" aria-labelledby="branding-title">
+                <div class="exhibit-label">
+                    <h2 class="label" id="branding-title">A gallery, not a discount</h2>
+                    <p class="exhibit-text">We launched with simple branding, and invested in a proper identity once we were confident in the idea. Try It was essentially a discount, but Thingtesting is about discovering and trying exciting new products, so it shouldn’t feel like one. I&nbsp;presented products the way a gallery presents its exhibitions, and the identity ran across the product, social media and&nbsp;email.</p>
+                </div>
+                <!-- Just graphics, so no plates or captions -->
+                <div class="exhibit-media">
+                    <img class="is-wide" src="/assets/img/try-it-branding-1.webp" width="4024" height="1512" alt="Try It posts: a pool float, a wall of products and an organic soap, each framed by the words Try It" loading="lazy" decoding="async">
+                    <img class="is-wide" src="/assets/img/try-it-branding-2.webp" width="4024" height="1512" alt="More Try It posts: each product framed like a work in a gallery, with its name below like a wall label" loading="lazy" decoding="async">
+                </div>
+            </section>
+        </div>
+
+        <div class="company-end grid">
+            <nav class="group" aria-labelledby="more-thingtesting">
+                <h2 class="group-title" id="more-thingtesting">More from Thingtesting</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/thingtesting.html#reviews"><span class="item-title">Reviews</span></a></li>
+                    <li class="item-row"><a class="item" href="/thingtesting.html#discussions"><span class="item-title">Discussions</span></a></li>
+                    <li class="item-row"><a class="item" href="/thingtesting.html#best-of"><span class="item-title">Best of Thingtesting</span></a></li>
+                </ul>
+            </nav>
+
+            <nav class="group" aria-labelledby="more-work">
+                <h2 class="group-title" id="more-work">More work</h2>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="/airtame.html"><span class="item-title">Airtame</span> <span class="item-meta">2018–2020</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJHC6WCBP');
+    </script>
 </body>
+
 </html>

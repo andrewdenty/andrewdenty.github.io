@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll. Nothing here needs building:
+# this file only keeps the working notes off the public site (without it
+# they are served at /CLAUDE.html).
+exclude:
+  - CLAUDE.md
+  - README.md

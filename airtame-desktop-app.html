@@ -1,14 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <title>Redirecting…</title>
-  <!-- This page moved. Kept as a redirect so old links keep working. -->
-  <meta http-equiv="refresh" content="0; url=/airtame.html#desktop-app">
-  <link rel="canonical" href="https://www.andrewdenty.com/airtame.html">
-  <script>location.replace('/airtame.html#desktop-app');</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Airtame Desktop App - Andrew Denty</title>
+    <meta name="author" content="Andrew Denty">
+    <meta name="description" content="The Airtame app lets people share their screen from their computer. How I led its redesign for people using it for the first time, released as version 4.0.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.andrewdenty.com/airtame-desktop-app.html">
+    <meta property="og:title" content="Airtame Desktop App - Andrew Denty">
+    <meta property="og:description" content="The Airtame app lets people share their screen from their computer. How I led its redesign for people using it for the first time, released as version 4.0.">
+    <meta property="og:image" content="https://www.andrewdenty.com/assets/img/airtame-desktop-app-thumb.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@andrewdenty">
+    <link rel="canonical" href="https://www.andrewdenty.com/airtame-desktop-app.html">
+
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    <script>
+        // Before first paint: apply a saved light/dark choice (otherwise the site follows the system).
+        (function (root) {
+            root.classList.add('js');
+            try {
+                var theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/company.css">
+    <link rel="stylesheet" href="/assets/css/lightbox.css">
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/lightbox.js" defer></script>
 </head>
+
 <body>
-  <p><a href="/airtame.html#desktop-app">Redirecting to Airtame…</a></p>
+    <header class="site-header">
+        <a class="brand" href="/">Andrew Denty</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/">About</a>
+            <a href="/work.html" aria-current="true">Work</a>
+            <a href="https://www.andrewdenty.com/blog/">Writing</a>
+        </nav>
+    </header>
+
+    <main class="company">
+        <!-- The wall text -->
+        <section class="company-intro grid" aria-labelledby="project-name">
+            <div class="company-summary enter">
+                <h1 class="label company-heading" id="project-name"><span>Desktop app</span> <span class="company-years">2019–2020</span></h1>
+                <p class="company-text">The Airtame app lets people share their screen from their computer. It had grown powerful over the years, but Airtame has to work for everyone, technical or not. I&nbsp;led its redesign around the first time someone shares their screen. In testing, new users started sharing faster and with less confusion, and it shipped as version&nbsp;4.0.</p>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Role</h2>
+                <p>Lead designer</p>
+            </div>
+
+            <div class="company-fact enter">
+                <h2 class="label">Company</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/airtame.html"><span class="item-title">Airtame</span></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- One exhibit per chapter. Read down the headings, they tell the story. -->
+        <div class="exhibits">
+            <!-- The problem -->
+            <section class="exhibit grid enter" id="problem" aria-labelledby="problem-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="problem-title">Make a powerful app easy for first-time users</h2>
+                        <p class="exhibit-text">Over the years the app had grown to do everything from sharing your screen, or a single window, to changing a device’s settings and setting up new Airtames. That made it work for more people in more situations, but usability research kept showing that people who aren’t technical found it tricky. Airtame has to work for everyone, so we focused on one task: a new user sharing their screen with the people in a&nbsp;room.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>The new app on macOS, sharing to a meeting&nbsp;room</li>
+                        <li>How the app grew, version by&nbsp;version</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-coloured"><img src="/assets/img/airtame-desktop-app.webp" width="2400" height="1560" alt="The Airtame app on macOS, sharing to a meeting room, with more rooms to add below" decoding="async"></div>
+                    <div class="plate is-wide"><img src="/assets/img/airtame-app-evolution.webp" width="4138" height="1871" alt="Four earlier versions of the Airtame app side by side, from a plain menu of nearby devices to a list with a new Airtame to set up" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Research -->
+            <section class="exhibit grid" id="research" aria-labelledby="research-title">
+                <div class="exhibit-label">
+                    <h2 class="label" id="research-title">Usability sessions showed three places to fix</h2>
+                    <p class="exhibit-text">We ran usability sessions with people who’d never used Airtame, found through Facebook groups and university notice boards. Grouping what we saw, three problems stood out. We asked how we might prevent each one, and after weeks of whiteboarding, sketching and concept work, I&nbsp;started presenting concepts to colleagues and research&nbsp;participants.</p>
+                </div>
+                <dl class="exhibit-notes">
+                    <div class="exhibit-note">
+                        <dt class="label">Finding the app</dt>
+                        <dd>Many first-time users couldn’t even find&nbsp;it.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Connecting</dt>
+                        <dd>On some locked-down networks the app can’t list the Airtames to connect to, and then people consistently failed to share their&nbsp;screen.</dd>
+                    </div>
+                    <div class="exhibit-note">
+                        <dt class="label">Presenting</dt>
+                        <dd>People didn’t find how to hide the controls, and kept moving them around the screen. Those who did often forgot to stop sharing when they were&nbsp;done.</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Finding the app -->
+            <section class="exhibit grid" id="finding" aria-labelledby="finding-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="finding-title">Make it a regular app, so people can find it</h2>
+                        <p class="exhibit-text">The app lived in the menu bar, so it never appeared in the dock on a Mac or the taskbar on Windows. My hypothesis was simple: if it behaved like a regular app, people would spot it where they look for apps. It worked, and the app became much easier to find. The detail took longer: we refined a working prototype until every interaction felt natural, and I&nbsp;kept Airtame running in the background, as reaching it from the menu bar was still&nbsp;useful.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>Airtame in the dock, like any other&nbsp;app</li>
+                        <li>A regular window, on Windows and&nbsp;macOS</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-mounted"><img src="/assets/img/airtame-dock-icon.webp" width="3800" height="580" alt="The macOS dock, with the Airtame icon among the other apps" loading="lazy" decoding="async"></div>
+                    <div class="plate is-wide is-coloured"><img src="/assets/img/airtame-app-window.webp" width="3800" height="2473" alt="The Airtame app as a regular window on Windows and on macOS" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Connecting -->
+            <section class="exhibit grid" id="connecting" aria-labelledby="connecting-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="connecting-title">Fix connecting, one detail at a time</h2>
+                        <p class="exhibit-text">The app normally lists the Airtames nearby, which makes sharing quick. Some networks block that list, and people have to type a screen’s name or IP address instead. With no technical fix, it was the toughest problem: at first, people missed the instructions and even the search bar. So I&nbsp;removed what confused them, one thing at a time: clearer guidance, a clearer search bar, feedback as they type, and only Airtames that are online. None was big on its own, but together they made a clear difference in&nbsp;testing.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>Concepts for connecting: a tip, and a match as you&nbsp;type</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-coloured"><img src="/assets/img/concepts-trialled-for-connecting.webp" width="2840" height="1454" alt="Two concepts: a tip on where to find a screen’s name or IP address, and a search that finds the screen as you type its address" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Presenting -->
+            <section class="exhibit grid" id="presenting" aria-labelledby="presenting-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="presenting-title">Hide the controls until they’re needed</h2>
+                        <p class="exhibit-text">People left the sharing controls on screen, even when presenting in full screen. Making the button to hide them more prominent barely helped, so I&nbsp;made the controls hide themselves while people present or leave the cursor still, and come back as soon as they use their computer again. That also reminds them they’re still sharing once they’ve finished. The controls themselves got 60% smaller, with larger, clearer&nbsp;buttons.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>The new controls: window or screen, sound and&nbsp;stop</li>
+                        <li>Exploring ways to pick a single window to&nbsp;share</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide is-mounted"><img src="/assets/img/streaming-notification.webp" width="1444" height="367" alt="The Airtame controls below the menu bar while sharing: window or screen, sound and stop" loading="lazy" decoding="async"></div>
+                    <div class="plate is-wide is-mounted"><img src="/assets/img/mac-window-selection-concept.jpg" width="1439" height="900" alt="A concept for choosing a window to share on macOS: the window under the pointer is highlighted, with “Click to share window”" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+
+            <!-- Release -->
+            <section class="exhibit grid" id="release" aria-labelledby="release-title">
+                <div class="exhibit-side">
+                    <div class="exhibit-label">
+                        <h2 class="label" id="release-title">New users started sharing faster</h2>
+                        <p class="exhibit-text">In usability sessions, new users started sharing their screen faster and with less confusion. One thing a lab couldn’t show was whether people still forgot to stop sharing, so we left that to learn from real use. We released the redesign as version&nbsp;4.0, to 20% of users first and then to everyone. I&nbsp;wrote about it on <a href="https://airtame.com/blog/intuitive-presenting-with-airtames-new-desktop-app" target="_blank" rel="noopener">Airtame’s blog<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+                    </div>
+                    <ol class="exhibit-captions">
+                        <li>On Windows, searching for a&nbsp;room</li>
+                    </ol>
+                </div>
+                <div class="exhibit-media">
+                    <div class="plate is-wide"><img src="/assets/img/airtame-windows-hover.webp" width="2400" height="1561" alt="The Airtame app on Windows, searching for a meeting room" loading="lazy" decoding="async"></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="company-end grid">
+            <nav class="group" aria-labelledby="more-airtame">
+                <h2 class="group-title" id="more-airtame">More from Airtame</h2>
+                <ul class="item-list">
+                    <li class="item-row"><a class="item" href="/airtame-homescreen.html"><span class="item-title">Home screen</span></a></li>
+                </ul>
+            </nav>
+
+            <nav class="group" aria-labelledby="more-work">
+                <h2 class="group-title" id="more-work">More work</h2>
+                <ul class="item-list">
+                    <li class="item-row">
+                        <a class="item" href="/thingtesting.html"><span class="item-title">Thingtesting</span> <span class="item-meta">2022–present</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="location"><button class="location-sky" type="button" data-theme-toggle aria-label="Switch to dark mode"></button><span class="location-text"><span class="location-place">Copenhagen</span><span class="location-detail"><span class="location-time"></span><span class="location-sky-name"></span></span></span></p>
+        <ul class="contact" aria-label="Contact">
+            <li class="item-row"><a class="item" href="https://www.linkedin.com/in/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">LinkedIn</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li class="item-row item-row--text"><a class="item" href="mailto:andrewdenty@gmail.com" data-copy="andrewdenty@gmail.com"><span class="item-title">Email</span></a><span class="item-trailing" aria-hidden="true">Copied</span><span class="visually-hidden" role="status"></span></li>
+            <li class="item-row"><a class="item" href="https://www.instagram.com/andrewdenty/" target="_blank" rel="noopener"><span class="item-title">Instagram</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </footer>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NEJHC6WCBP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NEJHC6WCBP');
+    </script>
 </body>
+
 </html>

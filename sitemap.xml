@@ -16,7 +16,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.andrewdenty.com/thingtesting-try-it.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.andrewdenty.com/airtame.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.andrewdenty.com/airtame-homescreen.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.andrewdenty.com/airtame-desktop-app.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
