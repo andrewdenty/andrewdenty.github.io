@@ -20,6 +20,7 @@
   --color-selection: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-bezel: #1f1f29;
   --color-sky-ring: rgba(31, 31, 41, 0.08);
+  --appearance-marker: fixed; /* not a colour: see the marker after the header */
   --focus-ring: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
 
   /* Glass: the header's frosted band, as a material. The header is the
@@ -66,6 +67,7 @@
     --color-background-hover: #1e1e23;
     --color-selection: color-mix(in srgb, var(--color-accent) 32%, transparent);
     --color-sky-ring: rgba(235, 235, 240, 0.16);
+    --appearance-marker: absolute;
   }
 }
 
@@ -78,6 +80,7 @@
   --color-background-hover: #1e1e23;
   --color-selection: color-mix(in srgb, var(--color-accent) 32%, transparent);
   --color-sky-ring: rgba(235, 235, 240, 0.16);
+  --appearance-marker: absolute;
 }
 
 /* Switching appearance cross-fades the whole page (where supported)... */
@@ -240,6 +243,23 @@ img {
   z-index: -1; /* over the header's colour, under its words */
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+  pointer-events: none;
+}
+
+/* The appearance marker. iPhone Safari reads the header's colour for the bar
+   above the page as the page opens, and again only when something fixed or
+   sticky comes or goes, not when a colour changes: after a switch between
+   light and dark the bar kept the old colour until the next page. So this
+   empty box is fixed in light and absolute in dark (--appearance-marker,
+   set with the colours). A switch makes it come or go, Safari looks again,
+   and the bar follows the page. It has no size and shows nothing. */
+body::before {
+  content: "";
+  position: var(--appearance-marker);
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   pointer-events: none;
 }
 
