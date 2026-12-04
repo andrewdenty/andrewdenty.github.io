@@ -60,10 +60,13 @@
       toggle.setAttribute('aria-label', 'Switch to ' + otherTheme(theme) + ' mode');
     });
 
-    // Browser chrome (e.g. Safari's tab bar) should match the page.
+    // Browser chrome (e.g. Safari's tab bar) should match the page. Both
+    // metas get the colour of the appearance showing, not just their own:
+    // iPhone Safari 26 can tint its top bar from the one whose media doesn't
+    // match (a dark bar over a light page), so neither may disagree. The
+    // media pair in the HTML stays for when JavaScript is off.
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      var scheme = (meta.getAttribute('media') || '').indexOf('dark') > -1 ? 'dark' : 'light';
-      meta.setAttribute('content', THEME_COLORS[chosenTheme() || scheme]);
+      meta.setAttribute('content', THEME_COLORS[theme]);
     });
   }
 
