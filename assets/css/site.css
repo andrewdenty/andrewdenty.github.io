@@ -209,6 +209,12 @@ img {
    on a band of the page colour that's slightly see-through, so pictures
    scrolling beneath it show through softly (after muroscents.com). The blur
    keeps text passing under it from reading as words beside the nav.
+   The blur is on a layer behind the header's words (::before) rather than
+   on the header itself, for iPhone Safari (26 and later), which colours the
+   bar above the page from whatever is stuck to the top. It reads this
+   background, but gives up on anything with a backdrop-filter of its own,
+   and then uses a copy of the page's colour that it doesn't refresh: after
+   a switch between light and dark the bar kept the old colour.
    -------------------------------------------------------------------------- */
 
 .site-header {
@@ -222,11 +228,19 @@ img {
   padding: 16px var(--margin);
   background: var(--color-background); /* where color-mix isn't supported */
   background: color-mix(in srgb, var(--color-background) 75%, transparent);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   font-size: var(--text-label-size);
   font-weight: 500;
   line-height: var(--text-label-line-height);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* over the header's colour, under its words */
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  pointer-events: none;
 }
 
 .site-nav {
