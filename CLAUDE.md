@@ -97,7 +97,7 @@ The site follows the system setting (`prefers-color-scheme`). The footer's sky d
 - **CSS:** dark tokens are declared twice in `site.css`, under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` and under `:root[data-theme="dark"]`. Keep the two blocks identical, and only ever change colours through tokens.
 - **Every page** needs, in `<head>`: `<meta name="color-scheme" content="light dark">`, the two `theme-color` metas (light `#fdfdfd`, dark `#131316`), the small inline script before the stylesheet (applies a saved choice before first paint, adds the `js` class), and `site.js` with `defer`. Copy them from `index.html`.
 - The dot (so the switch) and the time are hidden when JavaScript is off.
-- `THEME_COLORS` in `site.js` must match the two `--color-background` values.
+- `THEME_COLORS` in `site.js` must match the two `--color-background` values. `site.js` sets both theme-color metas to the colour of the appearance showing, not each to its own: iPhone Safari 26 can tint its top bar from the meta whose media doesn't match, which put a dark bar over the light page (and a light one over the dark). The media pair in the HTML is for when JavaScript is off.
 - Switching cross-fades via the View Transitions API where supported; otherwise it's instant.
 
 ## Lists of links
